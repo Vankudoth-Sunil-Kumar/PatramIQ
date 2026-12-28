@@ -1,0 +1,3024 @@
+{
+  "dataset_version": "patramiq-synth-v1.0",
+  "config": {
+    "patram_mode": "fixture",
+    "top_k_final": 5,
+    "abstention_min_score": 0.18,
+    "chunk_max_chars": 1200
+  },
+  "hardware_and_provenance": {
+    "model_id": "bharatgenai/Patram1.5-7B",
+    "inference_backend": "fixture",
+    "gpu_model": null,
+    "gpu_vram_gb": null,
+    "cuda_version": null,
+    "torch_version": "2.8.0+cpu",
+    "transformers_version": null,
+    "quantization": "n/a (fixture)",
+    "dataset_sha256": "86c9c586c7d599f0a26381dace85c2f4b9ac960fb0adf3ebafdd64707fcfc5b6",
+    "num_questions": 32,
+    "timestamp_utc": "2026-12-28T08:36:21.213240+00:00",
+    "failed_pages": []
+  },
+  "is_simulated_patram": true,
+  "baseline": {
+    "pipeline_name": "plain_text_baseline",
+    "metrics": {
+      "total_questions": 32,
+      "answerable_questions": 27,
+      "unanswerable_questions": 5,
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.2,
+      "mrr": 0.8642,
+      "ndcg_at_k": 0.8986,
+      "answer_accuracy": 0.5185,
+      "exact_match": 0.3704,
+      "token_f1": 0.078,
+      "citation_precision": 0.3333,
+      "citation_recall": 1.0,
+      "citation_correctness": 1.0,
+      "abstention_accuracy": 0.9062,
+      "unanswerable_abstention_accuracy": 0.4,
+      "false_abstention_rate": 0.0,
+      "unsupported_answer_rate": 0.6,
+      "coverage": 0.9375,
+      "selective_risk": 0.5333,
+      "avg_retrieval_latency_ms": 0.144,
+      "avg_e2e_latency_ms": 0.147
+    },
+    "per_question": [
+      {
+        "id": "q01",
+        "category": "direct_factual",
+        "question": "What is the minimum CGPA required for the Merit Scholarship 2026?",
+        "answerable": true,
+        "reference_answer": "8.0",
+        "predicted_answer": "Scholarship Grant Tiers | Required Documents\nSelected scholars receive tuition waivers and an annual book stipend. Required documents include a Bonafide Certificate, T\nTABLE: Merit Scholarship Tiers 2026\nCGPA Band | Tuition Waiver | Annual Book Stipend\n9.00 and above | 100% | INR 50,000\n8.50 to 8.99 | 75% | INR 35,000\n8.00 to 8.49 | 50% | INR 20,000 Merit Scholarship Addendum 2026\nBy order of the Scholarship Committee, the annual family income ceiling for the Merit Scholarship 2026 has been revi",
+        "retrieved_evidence": [
+          "Scholarship Grant Tiers | Required Documents\nSelected scholars receive tuition waivers and an annual book stipend. Required documents include a Bonafide Certificate, T\nTABLE: Merit Scholarship Tiers 2026\nCGPA Band | Tuition Waiver | Annual Book Stipend\n9.00 and above | 100% | INR 50,000\n8.50 to 8.99",
+          "Merit Scholarship Addendum 2026\nBy order of the Scholarship Committee, the annual family income ceiling for the Merit Scholarship 2026 has been revised up",
+          "Merit Scholarship Notice 2026 | Eligibility Criteria\nThe National Institute Merit Scholarship 2026 is open to full-time undergraduate students in B.Tech and B.Sc programs. App"
+        ],
+        "retrieved_pages": [
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 2,
+            "score": 0.5092
+          },
+          {
+            "document": "merit_scholarship_addendum_2026.pdf",
+            "page": 1,
+            "score": 0.4109
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 1,
+            "score": 0.3941
+          },
+          {
+            "document": "academic_calendar_2026_27.pdf",
+            "page": 1,
+            "score": 0.3332
+          },
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 1,
+            "score": 0.1709
+          }
+        ],
+        "abstained": false,
+        "top_score": 0.5092,
+        "answer_correct": true,
+        "citation_correct": true,
+        "latency_ms": 0.334,
+        "error": null
+      },
+      {
+        "id": "q02",
+        "category": "direct_factual",
+        "question": "What is the original annual family income limit in the Merit Scholarship Notice 2026?",
+        "answerable": true,
+        "reference_answer": "INR 4,50,000",
+        "predicted_answer": "Merit Scholarship Addendum 2026\nBy order of the Scholarship Committee, the annual family income ceiling for the Merit Scholarship 2026 has been revised up Merit Scholarship Notice 2026 | Eligibility Criteria\nThe National Institute Merit Scholarship 2026 is open to full-time undergraduate students in B.Tech and B.Sc programs. App",
+        "retrieved_evidence": [
+          "Merit Scholarship Addendum 2026\nBy order of the Scholarship Committee, the annual family income ceiling for the Merit Scholarship 2026 has been revised up",
+          "Merit Scholarship Notice 2026 | Eligibility Criteria\nThe National Institute Merit Scholarship 2026 is open to full-time undergraduate students in B.Tech and B.Sc programs. App",
+          "Scholarship Grant Tiers | Required Documents\nSelected scholars receive tuition waivers and an annual book stipend. Required documents include a Bonafide Certificate, T\nTABLE: Merit Scholarship Tiers 2026\nCGPA Band | Tuition Waiver | Annual Book Stipend\n9.00 and above | 100% | INR 50,000\n8.50 to 8.99"
+        ],
+        "retrieved_pages": [
+          {
+            "document": "merit_scholarship_addendum_2026.pdf",
+            "page": 1,
+            "score": 0.5834
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 1,
+            "score": 0.4528
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 2,
+            "score": 0.2689
+          },
+          {
+            "document": "academic_calendar_2026_27.pdf",
+            "page": 1,
+            "score": 0.2034
+          },
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 1,
+            "score": 0.1861
+          }
+        ],
+        "abstained": false,
+        "top_score": 0.5834,
+        "answer_correct": false,
+        "citation_correct": true,
+        "latency_ms": 0.226,
+        "error": null
+      },
+      {
+        "id": "q03",
+        "category": "direct_factual",
+        "question": "Are students with active backlogs eligible for the Merit Scholarship 2026?",
+        "answerable": true,
+        "reference_answer": "No, zero active backlogs are required.",
+        "predicted_answer": "Merit Scholarship Notice 2026 | Eligibility Criteria\nThe National Institute Merit Scholarship 2026 is open to full-time undergraduate students in B.Tech and B.Sc programs. App Merit Scholarship Addendum 2026\nBy order of the Scholarship Committee, the annual family income ceiling for the Merit Scholarship 2026 has been revised up",
+        "retrieved_evidence": [
+          "Merit Scholarship Notice 2026 | Eligibility Criteria\nThe National Institute Merit Scholarship 2026 is open to full-time undergraduate students in B.Tech and B.Sc programs. App",
+          "Merit Scholarship Addendum 2026\nBy order of the Scholarship Committee, the annual family income ceiling for the Merit Scholarship 2026 has been revised up",
+          "Scholarship Grant Tiers | Required Documents\nSelected scholars receive tuition waivers and an annual book stipend. Required documents include a Bonafide Certificate, T\nTABLE: Merit Scholarship Tiers 2026\nCGPA Band | Tuition Waiver | Annual Book Stipend\n9.00 and above | 100% | INR 50,000\n8.50 to 8.99"
+        ],
+        "retrieved_pages": [
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 1,
+            "score": 0.4884
+          },
+          {
+            "document": "merit_scholarship_addendum_2026.pdf",
+            "page": 1,
+            "score": 0.4154
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 2,
+            "score": 0.2783
+          },
+          {
+            "document": "academic_calendar_2026_27.pdf",
+            "page": 1,
+            "score": 0.2392
+          },
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 2,
+            "score": 0.2089
+          }
+        ],
+        "abstained": false,
+        "top_score": 0.4884,
+        "answer_correct": false,
+        "citation_correct": true,
+        "latency_ms": 0.174,
+        "error": null
+      },
+      {
+        "id": "q04",
+        "category": "direct_factual",
+        "question": "Which documents are required for the Merit Scholarship 2026 application?",
+        "answerable": true,
+        "reference_answer": "Bonafide Certificate, Tehsildar Income Certificate, and latest semester grade sheet.",
+        "predicted_answer": "Scholarship Grant Tiers | Required Documents\nSelected scholars receive tuition waivers and an annual book stipend. Required documents include a Bonafide Certificate, T\nTABLE: Merit Scholarship Tiers 2026\nCGPA Band | Tuition Waiver | Annual Book Stipend\n9.00 and above | 100% | INR 50,000\n8.50 to 8.99 | 75% | INR 35,000\n8.00 to 8.49 | 50% | INR 20,000 Merit Scholarship Addendum 2026\nBy order of the Scholarship Committee, the annual family income ceiling for the Merit Scholarship 2026 has been revi",
+        "retrieved_evidence": [
+          "Scholarship Grant Tiers | Required Documents\nSelected scholars receive tuition waivers and an annual book stipend. Required documents include a Bonafide Certificate, T\nTABLE: Merit Scholarship Tiers 2026\nCGPA Band | Tuition Waiver | Annual Book Stipend\n9.00 and above | 100% | INR 50,000\n8.50 to 8.99",
+          "Merit Scholarship Addendum 2026\nBy order of the Scholarship Committee, the annual family income ceiling for the Merit Scholarship 2026 has been revised up",
+          "Merit Scholarship Notice 2026 | Eligibility Criteria\nThe National Institute Merit Scholarship 2026 is open to full-time undergraduate students in B.Tech and B.Sc programs. App"
+        ],
+        "retrieved_pages": [
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 2,
+            "score": 0.5215
+          },
+          {
+            "document": "merit_scholarship_addendum_2026.pdf",
+            "page": 1,
+            "score": 0.4109
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 1,
+            "score": 0.3941
+          },
+          {
+            "document": "academic_calendar_2026_27.pdf",
+            "page": 1,
+            "score": 0.2273
+          },
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 1,
+            "score": 0.179
+          }
+        ],
+        "abstained": false,
+        "top_score": 0.5215,
+        "answer_correct": false,
+        "citation_correct": true,
+        "latency_ms": 0.159,
+        "error": null
+      },
+      {
+        "id": "q05",
+        "category": "direct_factual",
+        "question": "Can a student combine the Merit Scholarship with another central government scholarship?",
+        "answerable": true,
+        "reference_answer": "No, students receiving another central government scholarship are not eligible.",
+        "predicted_answer": "Merit Scholarship Addendum 2026\nBy order of the Scholarship Committee, the annual family income ceiling for the Merit Scholarship 2026 has been revised up Merit Scholarship Notice 2026 | Eligibility Criteria\nThe National Institute Merit Scholarship 2026 is open to full-time undergraduate students in B.Tech and B.Sc programs. App",
+        "retrieved_evidence": [
+          "Merit Scholarship Addendum 2026\nBy order of the Scholarship Committee, the annual family income ceiling for the Merit Scholarship 2026 has been revised up",
+          "Merit Scholarship Notice 2026 | Eligibility Criteria\nThe National Institute Merit Scholarship 2026 is open to full-time undergraduate students in B.Tech and B.Sc programs. App",
+          "Scholarship Grant Tiers | Required Documents\nSelected scholars receive tuition waivers and an annual book stipend. Required documents include a Bonafide Certificate, T\nTABLE: Merit Scholarship Tiers 2026\nCGPA Band | Tuition Waiver | Annual Book Stipend\n9.00 and above | 100% | INR 50,000\n8.50 to 8.99"
+        ],
+        "retrieved_pages": [
+          {
+            "document": "merit_scholarship_addendum_2026.pdf",
+            "page": 1,
+            "score": 0.285
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 1,
+            "score": 0.2739
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 2,
+            "score": 0.2381
+          },
+          {
+            "document": "academic_calendar_2026_27.pdf",
+            "page": 1,
+            "score": 0.2164
+          },
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 1,
+            "score": 0.0
+          }
+        ],
+        "abstained": false,
+        "top_score": 0.285,
+        "answer_correct": false,
+        "citation_correct": true,
+        "latency_ms": 0.165,
+        "error": null
+      },
+      {
+        "id": "q06",
+        "category": "direct_factual",
+        "question": "What is the hostel curfew time on weekdays?",
+        "answerable": true,
+        "reference_answer": "11:00 PM on weekdays",
+        "predicted_answer": "Hostel Refund & Cancellation Policy\nStudents cancelling hostel allotment before commencement of classes receive a 90% refund of room rent. Withdrawals with Merit Scholarship Notice 2026 | Eligibility Criteria\nThe National Institute Merit Scholarship 2026 is open to full-time undergraduate students in B.Tech and B.Sc programs. App",
+        "retrieved_evidence": [
+          "Hostel Refund & Cancellation Policy\nStudents cancelling hostel allotment before commencement of classes receive a 90% refund of room rent. Withdrawals with",
+          "Merit Scholarship Notice 2026 | Eligibility Criteria\nThe National Institute Merit Scholarship 2026 is open to full-time undergraduate students in B.Tech and B.Sc programs. App",
+          "Hostel Allotment Circular 2026 | Fee Schedule\nHostel room allotment for the 2026-27 academic session will be conducted online. Hostel main gates close at 11:00 PM on w\nTABLE: Hostel & Mess Fee Schedule 2026-27\nRoom Category | Annual Room Rent | Semester Mess Advance\nSingle Occupancy | INR 48,000 | I"
+        ],
+        "retrieved_pages": [
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 2,
+            "score": 0.2622
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 1,
+            "score": 0.2331
+          },
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 1,
+            "score": 0.2144
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 2,
+            "score": 0.0
+          },
+          {
+            "document": "merit_scholarship_addendum_2026.pdf",
+            "page": 1,
+            "score": 0.0
+          }
+        ],
+        "abstained": false,
+        "top_score": 0.2622,
+        "answer_correct": false,
+        "citation_correct": true,
+        "latency_ms": 0.114,
+        "error": null
+      },
+      {
+        "id": "q07",
+        "category": "direct_factual",
+        "question": "What is the hostel curfew time on weekends?",
+        "answerable": true,
+        "reference_answer": "11:30 PM on weekends",
+        "predicted_answer": "Hostel Refund & Cancellation Policy\nStudents cancelling hostel allotment before commencement of classes receive a 90% refund of room rent. Withdrawals with Merit Scholarship Notice 2026 | Eligibility Criteria\nThe National Institute Merit Scholarship 2026 is open to full-time undergraduate students in B.Tech and B.Sc programs. App",
+        "retrieved_evidence": [
+          "Hostel Refund & Cancellation Policy\nStudents cancelling hostel allotment before commencement of classes receive a 90% refund of room rent. Withdrawals with",
+          "Merit Scholarship Notice 2026 | Eligibility Criteria\nThe National Institute Merit Scholarship 2026 is open to full-time undergraduate students in B.Tech and B.Sc programs. App",
+          "Hostel Allotment Circular 2026 | Fee Schedule\nHostel room allotment for the 2026-27 academic session will be conducted online. Hostel main gates close at 11:00 PM on w\nTABLE: Hostel & Mess Fee Schedule 2026-27\nRoom Category | Annual Room Rent | Semester Mess Advance\nSingle Occupancy | INR 48,000 | I"
+        ],
+        "retrieved_pages": [
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 2,
+            "score": 0.2622
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 1,
+            "score": 0.2331
+          },
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 1,
+            "score": 0.2144
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 2,
+            "score": 0.0
+          },
+          {
+            "document": "merit_scholarship_addendum_2026.pdf",
+            "page": 1,
+            "score": 0.0
+          }
+        ],
+        "abstained": false,
+        "top_score": 0.2622,
+        "answer_correct": false,
+        "citation_correct": true,
+        "latency_ms": 0.105,
+        "error": null
+      },
+      {
+        "id": "q08",
+        "category": "direct_factual",
+        "question": "What is the mandatory minimum classroom attendance for End-Semester exams?",
+        "answerable": true,
+        "reference_answer": "75%",
+        "predicted_answer": "Academic Calendar 2026-27 | Key Dates\nMinimum 75% classroom attendance is mandatory to appear in End-Semester examinations. Medical condonation of up to \nTABLE: Autumn Semester 2026 Schedule\nMilestone | Dates\nStudent Orientation | July 27, 2026\nClasses Begin | August 3, 2026\nMid-Semester Exams | September 21 - 26, 2026\nEnd-Semester Exams | November 23 - December 4, 2026 Hostel Allotment Circular 2026 | Fee Schedule\nHostel room allotment for the 2026-27 academic session will be conducted online. ",
+        "retrieved_evidence": [
+          "Academic Calendar 2026-27 | Key Dates\nMinimum 75% classroom attendance is mandatory to appear in End-Semester examinations. Medical condonation of up to \nTABLE: Autumn Semester 2026 Schedule\nMilestone | Dates\nStudent Orientation | July 27, 2026\nClasses Begin | August 3, 2026\nMid-Semester Exams | Sep",
+          "Hostel Allotment Circular 2026 | Fee Schedule\nHostel room allotment for the 2026-27 academic session will be conducted online. Hostel main gates close at 11:00 PM on w\nTABLE: Hostel & Mess Fee Schedule 2026-27\nRoom Category | Annual Room Rent | Semester Mess Advance\nSingle Occupancy | INR 48,000 | I",
+          "Hostel Refund & Cancellation Policy\nStudents cancelling hostel allotment before commencement of classes receive a 90% refund of room rent. Withdrawals with"
+        ],
+        "retrieved_pages": [
+          {
+            "document": "academic_calendar_2026_27.pdf",
+            "page": 1,
+            "score": 0.6378
+          },
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 1,
+            "score": 0.1545
+          },
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 2,
+            "score": 0.1147
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 1,
+            "score": 0.0
+          },
+          {
+            "document": "merit_scholarship_addendum_2026.pdf",
+            "page": 1,
+            "score": 0.0
+          }
+        ],
+        "abstained": false,
+        "top_score": 0.6378,
+        "answer_correct": true,
+        "citation_correct": true,
+        "latency_ms": 0.141,
+        "error": null
+      },
+      {
+        "id": "q09",
+        "category": "table",
+        "question": "What tuition waiver and annual book stipend does a student with 9.2 CGPA receive?",
+        "answerable": true,
+        "reference_answer": "100% tuition waiver and INR 50,000 annual book stipend",
+        "predicted_answer": "Scholarship Grant Tiers | Required Documents\nSelected scholars receive tuition waivers and an annual book stipend. Required documents include a Bonafide Certificate, T\nTABLE: Merit Scholarship Tiers 2026\nCGPA Band | Tuition Waiver | Annual Book Stipend\n9.00 and above | 100% | INR 50,000\n8.50 to 8.99 | 75% | INR 35,000\n8.00 to 8.49 | 50% | INR 20,000 Hostel Refund & Cancellation Policy\nStudents cancelling hostel allotment before commencement of classes receive a 90% refund of room rent. Withdrawa",
+        "retrieved_evidence": [
+          "Scholarship Grant Tiers | Required Documents\nSelected scholars receive tuition waivers and an annual book stipend. Required documents include a Bonafide Certificate, T\nTABLE: Merit Scholarship Tiers 2026\nCGPA Band | Tuition Waiver | Annual Book Stipend\n9.00 and above | 100% | INR 50,000\n8.50 to 8.99",
+          "Hostel Refund & Cancellation Policy\nStudents cancelling hostel allotment before commencement of classes receive a 90% refund of room rent. Withdrawals with",
+          "Academic Calendar 2026-27 | Key Dates\nMinimum 75% classroom attendance is mandatory to appear in End-Semester examinations. Medical condonation of up to \nTABLE: Autumn Semester 2026 Schedule\nMilestone | Dates\nStudent Orientation | July 27, 2026\nClasses Begin | August 3, 2026\nMid-Semester Exams | Sep"
+        ],
+        "retrieved_pages": [
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 2,
+            "score": 0.6249
+          },
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 2,
+            "score": 0.1888
+          },
+          {
+            "document": "academic_calendar_2026_27.pdf",
+            "page": 1,
+            "score": 0.1866
+          },
+          {
+            "document": "merit_scholarship_addendum_2026.pdf",
+            "page": 1,
+            "score": 0.1357
+          },
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 1,
+            "score": 0.1258
+          }
+        ],
+        "abstained": false,
+        "top_score": 0.6249,
+        "answer_correct": true,
+        "citation_correct": true,
+        "latency_ms": 0.158,
+        "error": null
+      },
+      {
+        "id": "q10",
+        "category": "table",
+        "question": "What is the annual book stipend for the 8.50 to 8.99 CGPA band?",
+        "answerable": true,
+        "reference_answer": "INR 35,000",
+        "predicted_answer": "Scholarship Grant Tiers | Required Documents\nSelected scholars receive tuition waivers and an annual book stipend. Required documents include a Bonafide Certificate, T\nTABLE: Merit Scholarship Tiers 2026\nCGPA Band | Tuition Waiver | Annual Book Stipend\n9.00 and above | 100% | INR 50,000\n8.50 to 8.99 | 75% | INR 35,000\n8.00 to 8.49 | 50% | INR 20,000 Merit Scholarship Addendum 2026\nBy order of the Scholarship Committee, the annual family income ceiling for the Merit Scholarship 2026 has been revi",
+        "retrieved_evidence": [
+          "Scholarship Grant Tiers | Required Documents\nSelected scholars receive tuition waivers and an annual book stipend. Required documents include a Bonafide Certificate, T\nTABLE: Merit Scholarship Tiers 2026\nCGPA Band | Tuition Waiver | Annual Book Stipend\n9.00 and above | 100% | INR 50,000\n8.50 to 8.99",
+          "Merit Scholarship Addendum 2026\nBy order of the Scholarship Committee, the annual family income ceiling for the Merit Scholarship 2026 has been revised up",
+          "Merit Scholarship Notice 2026 | Eligibility Criteria\nThe National Institute Merit Scholarship 2026 is open to full-time undergraduate students in B.Tech and B.Sc programs. App"
+        ],
+        "retrieved_pages": [
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 2,
+            "score": 0.6687
+          },
+          {
+            "document": "merit_scholarship_addendum_2026.pdf",
+            "page": 1,
+            "score": 0.1427
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 1,
+            "score": 0.0
+          },
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 2,
+            "score": 0.0
+          },
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 1,
+            "score": 0.0
+          }
+        ],
+        "abstained": false,
+        "top_score": 0.6687,
+        "answer_correct": true,
+        "citation_correct": true,
+        "latency_ms": 0.143,
+        "error": null
+      },
+      {
+        "id": "q11",
+        "category": "table",
+        "question": "What tuition waiver applies to a CGPA of 8.2?",
+        "answerable": true,
+        "reference_answer": "50% tuition waiver and INR 20,000 stipend",
+        "predicted_answer": "Scholarship Grant Tiers | Required Documents\nSelected scholars receive tuition waivers and an annual book stipend. Required documents include a Bonafide Certificate, T\nTABLE: Merit Scholarship Tiers 2026\nCGPA Band | Tuition Waiver | Annual Book Stipend\n9.00 and above | 100% | INR 50,000\n8.50 to 8.99 | 75% | INR 35,000\n8.00 to 8.49 | 50% | INR 20,000 Academic Calendar 2026-27 | Key Dates\nMinimum 75% classroom attendance is mandatory to appear in End-Semester examinations. Medical condonation of u",
+        "retrieved_evidence": [
+          "Scholarship Grant Tiers | Required Documents\nSelected scholars receive tuition waivers and an annual book stipend. Required documents include a Bonafide Certificate, T\nTABLE: Merit Scholarship Tiers 2026\nCGPA Band | Tuition Waiver | Annual Book Stipend\n9.00 and above | 100% | INR 50,000\n8.50 to 8.99",
+          "Academic Calendar 2026-27 | Key Dates\nMinimum 75% classroom attendance is mandatory to appear in End-Semester examinations. Medical condonation of up to \nTABLE: Autumn Semester 2026 Schedule\nMilestone | Dates\nStudent Orientation | July 27, 2026\nClasses Begin | August 3, 2026\nMid-Semester Exams | Sep",
+          "Hostel Allotment Circular 2026 | Fee Schedule\nHostel room allotment for the 2026-27 academic session will be conducted online. Hostel main gates close at 11:00 PM on w\nTABLE: Hostel & Mess Fee Schedule 2026-27\nRoom Category | Annual Room Rent | Semester Mess Advance\nSingle Occupancy | INR 48,000 | I"
+        ],
+        "retrieved_pages": [
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 2,
+            "score": 0.4373
+          },
+          {
+            "document": "academic_calendar_2026_27.pdf",
+            "page": 1,
+            "score": 0.1082
+          },
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 1,
+            "score": 0.1063
+          },
+          {
+            "document": "merit_scholarship_addendum_2026.pdf",
+            "page": 1,
+            "score": 0.0
+          },
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 2,
+            "score": 0.0
+          }
+        ],
+        "abstained": false,
+        "top_score": 0.4373,
+        "answer_correct": true,
+        "citation_correct": true,
+        "latency_ms": 0.107,
+        "error": null
+      },
+      {
+        "id": "q12",
+        "category": "table",
+        "question": "What is the annual room rent for Single Occupancy in the hostel?",
+        "answerable": true,
+        "reference_answer": "INR 48,000",
+        "predicted_answer": "Hostel Allotment Circular 2026 | Fee Schedule\nHostel room allotment for the 2026-27 academic session will be conducted online. Hostel main gates close at 11:00 PM on w\nTABLE: Hostel & Mess Fee Schedule 2026-27\nRoom Category | Annual Room Rent | Semester Mess Advance\nSingle Occupancy | INR 48,000 | INR 18,000\nDouble Sharing | INR 32,000 | INR 18,000\nTriple Sharing | INR 24,000 | INR 18,000 Hostel Refund & Cancellation Policy\nStudents cancelling hostel allotment before commencement of classes rece",
+        "retrieved_evidence": [
+          "Hostel Allotment Circular 2026 | Fee Schedule\nHostel room allotment for the 2026-27 academic session will be conducted online. Hostel main gates close at 11:00 PM on w\nTABLE: Hostel & Mess Fee Schedule 2026-27\nRoom Category | Annual Room Rent | Semester Mess Advance\nSingle Occupancy | INR 48,000 | I",
+          "Hostel Refund & Cancellation Policy\nStudents cancelling hostel allotment before commencement of classes receive a 90% refund of room rent. Withdrawals with",
+          "Scholarship Grant Tiers | Required Documents\nSelected scholars receive tuition waivers and an annual book stipend. Required documents include a Bonafide Certificate, T\nTABLE: Merit Scholarship Tiers 2026\nCGPA Band | Tuition Waiver | Annual Book Stipend\n9.00 and above | 100% | INR 50,000\n8.50 to 8.99"
+        ],
+        "retrieved_pages": [
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 1,
+            "score": 0.5498
+          },
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 2,
+            "score": 0.4206
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 2,
+            "score": 0.1608
+          },
+          {
+            "document": "merit_scholarship_addendum_2026.pdf",
+            "page": 1,
+            "score": 0.1459
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 1,
+            "score": 0.0
+          }
+        ],
+        "abstained": false,
+        "top_score": 0.5498,
+        "answer_correct": true,
+        "citation_correct": true,
+        "latency_ms": 0.129,
+        "error": null
+      },
+      {
+        "id": "q13",
+        "category": "table",
+        "question": "What is the annual room rent for Double Sharing hostel accommodation?",
+        "answerable": true,
+        "reference_answer": "INR 32,000",
+        "predicted_answer": "Hostel Allotment Circular 2026 | Fee Schedule\nHostel room allotment for the 2026-27 academic session will be conducted online. Hostel main gates close at 11:00 PM on w\nTABLE: Hostel & Mess Fee Schedule 2026-27\nRoom Category | Annual Room Rent | Semester Mess Advance\nSingle Occupancy | INR 48,000 | INR 18,000\nDouble Sharing | INR 32,000 | INR 18,000\nTriple Sharing | INR 24,000 | INR 18,000 Hostel Refund & Cancellation Policy\nStudents cancelling hostel allotment before commencement of classes rece",
+        "retrieved_evidence": [
+          "Hostel Allotment Circular 2026 | Fee Schedule\nHostel room allotment for the 2026-27 academic session will be conducted online. Hostel main gates close at 11:00 PM on w\nTABLE: Hostel & Mess Fee Schedule 2026-27\nRoom Category | Annual Room Rent | Semester Mess Advance\nSingle Occupancy | INR 48,000 | I",
+          "Hostel Refund & Cancellation Policy\nStudents cancelling hostel allotment before commencement of classes receive a 90% refund of room rent. Withdrawals with",
+          "Scholarship Grant Tiers | Required Documents\nSelected scholars receive tuition waivers and an annual book stipend. Required documents include a Bonafide Certificate, T\nTABLE: Merit Scholarship Tiers 2026\nCGPA Band | Tuition Waiver | Annual Book Stipend\n9.00 and above | 100% | INR 50,000\n8.50 to 8.99"
+        ],
+        "retrieved_pages": [
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 1,
+            "score": 0.5308
+          },
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 2,
+            "score": 0.3905
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 2,
+            "score": 0.1605
+          },
+          {
+            "document": "merit_scholarship_addendum_2026.pdf",
+            "page": 1,
+            "score": 0.1385
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 1,
+            "score": 0.0
+          }
+        ],
+        "abstained": false,
+        "top_score": 0.5308,
+        "answer_correct": true,
+        "citation_correct": true,
+        "latency_ms": 0.144,
+        "error": null
+      },
+      {
+        "id": "q14",
+        "category": "table",
+        "question": "What is the annual room rent for Triple Sharing hostel rooms?",
+        "answerable": true,
+        "reference_answer": "INR 24,000",
+        "predicted_answer": "Hostel Allotment Circular 2026 | Fee Schedule\nHostel room allotment for the 2026-27 academic session will be conducted online. Hostel main gates close at 11:00 PM on w\nTABLE: Hostel & Mess Fee Schedule 2026-27\nRoom Category | Annual Room Rent | Semester Mess Advance\nSingle Occupancy | INR 48,000 | INR 18,000\nDouble Sharing | INR 32,000 | INR 18,000\nTriple Sharing | INR 24,000 | INR 18,000 Hostel Refund & Cancellation Policy\nStudents cancelling hostel allotment before commencement of classes rece",
+        "retrieved_evidence": [
+          "Hostel Allotment Circular 2026 | Fee Schedule\nHostel room allotment for the 2026-27 academic session will be conducted online. Hostel main gates close at 11:00 PM on w\nTABLE: Hostel & Mess Fee Schedule 2026-27\nRoom Category | Annual Room Rent | Semester Mess Advance\nSingle Occupancy | INR 48,000 | I",
+          "Hostel Refund & Cancellation Policy\nStudents cancelling hostel allotment before commencement of classes receive a 90% refund of room rent. Withdrawals with",
+          "Scholarship Grant Tiers | Required Documents\nSelected scholars receive tuition waivers and an annual book stipend. Required documents include a Bonafide Certificate, T\nTABLE: Merit Scholarship Tiers 2026\nCGPA Band | Tuition Waiver | Annual Book Stipend\n9.00 and above | 100% | INR 50,000\n8.50 to 8.99"
+        ],
+        "retrieved_pages": [
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 1,
+            "score": 0.5373
+          },
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 2,
+            "score": 0.4173
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 2,
+            "score": 0.1631
+          },
+          {
+            "document": "merit_scholarship_addendum_2026.pdf",
+            "page": 1,
+            "score": 0.1397
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 1,
+            "score": 0.0
+          }
+        ],
+        "abstained": false,
+        "top_score": 0.5373,
+        "answer_correct": true,
+        "citation_correct": true,
+        "latency_ms": 0.162,
+        "error": null
+      },
+      {
+        "id": "q15",
+        "category": "table",
+        "question": "What is the semester mess advance across hostel room categories?",
+        "answerable": true,
+        "reference_answer": "INR 18,000",
+        "predicted_answer": "Hostel Allotment Circular 2026 | Fee Schedule\nHostel room allotment for the 2026-27 academic session will be conducted online. Hostel main gates close at 11:00 PM on w\nTABLE: Hostel & Mess Fee Schedule 2026-27\nRoom Category | Annual Room Rent | Semester Mess Advance\nSingle Occupancy | INR 48,000 | INR 18,000\nDouble Sharing | INR 32,000 | INR 18,000\nTriple Sharing | INR 24,000 | INR 18,000 Hostel Refund & Cancellation Policy\nStudents cancelling hostel allotment before commencement of classes rece",
+        "retrieved_evidence": [
+          "Hostel Allotment Circular 2026 | Fee Schedule\nHostel room allotment for the 2026-27 academic session will be conducted online. Hostel main gates close at 11:00 PM on w\nTABLE: Hostel & Mess Fee Schedule 2026-27\nRoom Category | Annual Room Rent | Semester Mess Advance\nSingle Occupancy | INR 48,000 | I",
+          "Hostel Refund & Cancellation Policy\nStudents cancelling hostel allotment before commencement of classes receive a 90% refund of room rent. Withdrawals with",
+          "Academic Calendar 2026-27 | Key Dates\nMinimum 75% classroom attendance is mandatory to appear in End-Semester examinations. Medical condonation of up to \nTABLE: Autumn Semester 2026 Schedule\nMilestone | Dates\nStudent Orientation | July 27, 2026\nClasses Begin | August 3, 2026\nMid-Semester Exams | Sep"
+        ],
+        "retrieved_pages": [
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 1,
+            "score": 0.4945
+          },
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 2,
+            "score": 0.3056
+          },
+          {
+            "document": "academic_calendar_2026_27.pdf",
+            "page": 1,
+            "score": 0.204
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 1,
+            "score": 0.0
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 2,
+            "score": 0.0
+          }
+        ],
+        "abstained": false,
+        "top_score": 0.4945,
+        "answer_correct": true,
+        "citation_correct": true,
+        "latency_ms": 0.144,
+        "error": null
+      },
+      {
+        "id": "q16",
+        "category": "table",
+        "question": "When are the Mid-Semester Exams scheduled in Autumn 2026?",
+        "answerable": true,
+        "reference_answer": "September 21 - 26, 2026",
+        "predicted_answer": "Academic Calendar 2026-27 | Key Dates\nMinimum 75% classroom attendance is mandatory to appear in End-Semester examinations. Medical condonation of up to \nTABLE: Autumn Semester 2026 Schedule\nMilestone | Dates\nStudent Orientation | July 27, 2026\nClasses Begin | August 3, 2026\nMid-Semester Exams | September 21 - 26, 2026\nEnd-Semester Exams | November 23 - December 4, 2026 Hostel Allotment Circular 2026 | Fee Schedule\nHostel room allotment for the 2026-27 academic session will be conducted online. ",
+        "retrieved_evidence": [
+          "Academic Calendar 2026-27 | Key Dates\nMinimum 75% classroom attendance is mandatory to appear in End-Semester examinations. Medical condonation of up to \nTABLE: Autumn Semester 2026 Schedule\nMilestone | Dates\nStudent Orientation | July 27, 2026\nClasses Begin | August 3, 2026\nMid-Semester Exams | Sep",
+          "Hostel Allotment Circular 2026 | Fee Schedule\nHostel room allotment for the 2026-27 academic session will be conducted online. Hostel main gates close at 11:00 PM on w\nTABLE: Hostel & Mess Fee Schedule 2026-27\nRoom Category | Annual Room Rent | Semester Mess Advance\nSingle Occupancy | INR 48,000 | I",
+          "Merit Scholarship Addendum 2026\nBy order of the Scholarship Committee, the annual family income ceiling for the Merit Scholarship 2026 has been revised up"
+        ],
+        "retrieved_pages": [
+          {
+            "document": "academic_calendar_2026_27.pdf",
+            "page": 1,
+            "score": 0.6031
+          },
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 1,
+            "score": 0.2988
+          },
+          {
+            "document": "merit_scholarship_addendum_2026.pdf",
+            "page": 1,
+            "score": 0.2168
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 1,
+            "score": 0.1965
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 2,
+            "score": 0.1871
+          }
+        ],
+        "abstained": false,
+        "top_score": 0.6031,
+        "answer_correct": true,
+        "citation_correct": true,
+        "latency_ms": 0.129,
+        "error": null
+      },
+      {
+        "id": "q17",
+        "category": "multi_page",
+        "question": "What percentage of hostel room rent is refunded if cancelled before classes begin?",
+        "answerable": true,
+        "reference_answer": "90% refund",
+        "predicted_answer": "Hostel Refund & Cancellation Policy\nStudents cancelling hostel allotment before commencement of classes receive a 90% refund of room rent. Withdrawals with Hostel Allotment Circular 2026 | Fee Schedule\nHostel room allotment for the 2026-27 academic session will be conducted online. Hostel main gates close at 11:00 PM on w\nTABLE: Hostel & Mess Fee Schedule 2026-27\nRoom Category | Annual Room Rent | Semester Mess Advance\nSingle Occupancy | INR 48,000 | INR 18,000\nDouble Sharing | INR 32,000 | INR ",
+        "retrieved_evidence": [
+          "Hostel Refund & Cancellation Policy\nStudents cancelling hostel allotment before commencement of classes receive a 90% refund of room rent. Withdrawals with",
+          "Hostel Allotment Circular 2026 | Fee Schedule\nHostel room allotment for the 2026-27 academic session will be conducted online. Hostel main gates close at 11:00 PM on w\nTABLE: Hostel & Mess Fee Schedule 2026-27\nRoom Category | Annual Room Rent | Semester Mess Advance\nSingle Occupancy | INR 48,000 | I",
+          "Academic Calendar 2026-27 | Key Dates\nMinimum 75% classroom attendance is mandatory to appear in End-Semester examinations. Medical condonation of up to \nTABLE: Autumn Semester 2026 Schedule\nMilestone | Dates\nStudent Orientation | July 27, 2026\nClasses Begin | August 3, 2026\nMid-Semester Exams | Sep"
+        ],
+        "retrieved_pages": [
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 2,
+            "score": 0.5128
+          },
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 1,
+            "score": 0.3501
+          },
+          {
+            "document": "academic_calendar_2026_27.pdf",
+            "page": 1,
+            "score": 0.2689
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 1,
+            "score": 0.0
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 2,
+            "score": 0.0
+          }
+        ],
+        "abstained": false,
+        "top_score": 0.5128,
+        "answer_correct": true,
+        "citation_correct": true,
+        "latency_ms": 0.16,
+        "error": null
+      },
+      {
+        "id": "q18",
+        "category": "multi_page",
+        "question": "What happens to the room rent refund if a student withdraws 20 days after classes start?",
+        "answerable": true,
+        "reference_answer": "No room rent refund after 15 days; unutilized mess balance refunded pro-rata.",
+        "predicted_answer": "Hostel Refund & Cancellation Policy\nStudents cancelling hostel allotment before commencement of classes receive a 90% refund of room rent. Withdrawals with Academic Calendar 2026-27 | Key Dates\nMinimum 75% classroom attendance is mandatory to appear in End-Semester examinations. Medical condonation of up to \nTABLE: Autumn Semester 2026 Schedule\nMilestone | Dates\nStudent Orientation | July 27, 2026\nClasses Begin | August 3, 2026\nMid-Semester Exams | September 21 - 26, 2026\nEnd-Semester Exams | No",
+        "retrieved_evidence": [
+          "Hostel Refund & Cancellation Policy\nStudents cancelling hostel allotment before commencement of classes receive a 90% refund of room rent. Withdrawals with",
+          "Academic Calendar 2026-27 | Key Dates\nMinimum 75% classroom attendance is mandatory to appear in End-Semester examinations. Medical condonation of up to \nTABLE: Autumn Semester 2026 Schedule\nMilestone | Dates\nStudent Orientation | July 27, 2026\nClasses Begin | August 3, 2026\nMid-Semester Exams | Sep",
+          "Hostel Allotment Circular 2026 | Fee Schedule\nHostel room allotment for the 2026-27 academic session will be conducted online. Hostel main gates close at 11:00 PM on w\nTABLE: Hostel & Mess Fee Schedule 2026-27\nRoom Category | Annual Room Rent | Semester Mess Advance\nSingle Occupancy | INR 48,000 | I"
+        ],
+        "retrieved_pages": [
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 2,
+            "score": 0.4231
+          },
+          {
+            "document": "academic_calendar_2026_27.pdf",
+            "page": 1,
+            "score": 0.2345
+          },
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 1,
+            "score": 0.2232
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 2,
+            "score": 0.2032
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 1,
+            "score": 0.0
+          }
+        ],
+        "abstained": false,
+        "top_score": 0.4231,
+        "answer_correct": false,
+        "citation_correct": true,
+        "latency_ms": 0.18,
+        "error": null
+      },
+      {
+        "id": "q19",
+        "category": "multi_page",
+        "question": "What is the maximum medical attendance condonation allowed by the Dean of Academics?",
+        "answerable": true,
+        "reference_answer": "Up to 10% medical condonation",
+        "predicted_answer": "Academic Calendar 2026-27 | Key Dates\nMinimum 75% classroom attendance is mandatory to appear in End-Semester examinations. Medical condonation of up to \nTABLE: Autumn Semester 2026 Schedule\nMilestone | Dates\nStudent Orientation | July 27, 2026\nClasses Begin | August 3, 2026\nMid-Semester Exams | September 21 - 26, 2026\nEnd-Semester Exams | November 23 - December 4, 2026 Merit Scholarship Notice 2026 | Eligibility Criteria\nThe National Institute Merit Scholarship 2026 is open to full-time undergr",
+        "retrieved_evidence": [
+          "Academic Calendar 2026-27 | Key Dates\nMinimum 75% classroom attendance is mandatory to appear in End-Semester examinations. Medical condonation of up to \nTABLE: Autumn Semester 2026 Schedule\nMilestone | Dates\nStudent Orientation | July 27, 2026\nClasses Begin | August 3, 2026\nMid-Semester Exams | Sep",
+          "Merit Scholarship Notice 2026 | Eligibility Criteria\nThe National Institute Merit Scholarship 2026 is open to full-time undergraduate students in B.Tech and B.Sc programs. App",
+          "Merit Scholarship Addendum 2026\nBy order of the Scholarship Committee, the annual family income ceiling for the Merit Scholarship 2026 has been revised up"
+        ],
+        "retrieved_pages": [
+          {
+            "document": "academic_calendar_2026_27.pdf",
+            "page": 1,
+            "score": 0.3506
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 1,
+            "score": 0.0
+          },
+          {
+            "document": "merit_scholarship_addendum_2026.pdf",
+            "page": 1,
+            "score": 0.0
+          },
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 2,
+            "score": 0.0
+          },
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 1,
+            "score": 0.0
+          }
+        ],
+        "abstained": false,
+        "top_score": 0.3506,
+        "answer_correct": false,
+        "citation_correct": true,
+        "latency_ms": 0.136,
+        "error": null
+      },
+      {
+        "id": "q20",
+        "category": "multi_page",
+        "question": "When does Student Orientation take place and when do classes begin?",
+        "answerable": true,
+        "reference_answer": "Orientation is July 27, 2026 and classes begin August 3, 2026.",
+        "predicted_answer": "Academic Calendar 2026-27 | Key Dates\nMinimum 75% classroom attendance is mandatory to appear in End-Semester examinations. Medical condonation of up to \nTABLE: Autumn Semester 2026 Schedule\nMilestone | Dates\nStudent Orientation | July 27, 2026\nClasses Begin | August 3, 2026\nMid-Semester Exams | September 21 - 26, 2026\nEnd-Semester Exams | November 23 - December 4, 2026 Hostel Refund & Cancellation Policy\nStudents cancelling hostel allotment before commencement of classes receive a 90% refund of",
+        "retrieved_evidence": [
+          "Academic Calendar 2026-27 | Key Dates\nMinimum 75% classroom attendance is mandatory to appear in End-Semester examinations. Medical condonation of up to \nTABLE: Autumn Semester 2026 Schedule\nMilestone | Dates\nStudent Orientation | July 27, 2026\nClasses Begin | August 3, 2026\nMid-Semester Exams | Sep",
+          "Hostel Refund & Cancellation Policy\nStudents cancelling hostel allotment before commencement of classes receive a 90% refund of room rent. Withdrawals with",
+          "Hostel Allotment Circular 2026 | Fee Schedule\nHostel room allotment for the 2026-27 academic session will be conducted online. Hostel main gates close at 11:00 PM on w\nTABLE: Hostel & Mess Fee Schedule 2026-27\nRoom Category | Annual Room Rent | Semester Mess Advance\nSingle Occupancy | INR 48,000 | I"
+        ],
+        "retrieved_pages": [
+          {
+            "document": "academic_calendar_2026_27.pdf",
+            "page": 1,
+            "score": 0.4521
+          },
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 2,
+            "score": 0.2009
+          },
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 1,
+            "score": 0.1109
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 1,
+            "score": 0.0
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 2,
+            "score": 0.0
+          }
+        ],
+        "abstained": false,
+        "top_score": 0.4521,
+        "answer_correct": true,
+        "citation_correct": true,
+        "latency_ms": 0.123,
+        "error": null
+      },
+      {
+        "id": "q21",
+        "category": "multi_page",
+        "question": "When are End-Semester Exams held in Autumn 2026?",
+        "answerable": true,
+        "reference_answer": "November 23 - December 4, 2026",
+        "predicted_answer": "Academic Calendar 2026-27 | Key Dates\nMinimum 75% classroom attendance is mandatory to appear in End-Semester examinations. Medical condonation of up to \nTABLE: Autumn Semester 2026 Schedule\nMilestone | Dates\nStudent Orientation | July 27, 2026\nClasses Begin | August 3, 2026\nMid-Semester Exams | September 21 - 26, 2026\nEnd-Semester Exams | November 23 - December 4, 2026 Hostel Allotment Circular 2026 | Fee Schedule\nHostel room allotment for the 2026-27 academic session will be conducted online. ",
+        "retrieved_evidence": [
+          "Academic Calendar 2026-27 | Key Dates\nMinimum 75% classroom attendance is mandatory to appear in End-Semester examinations. Medical condonation of up to \nTABLE: Autumn Semester 2026 Schedule\nMilestone | Dates\nStudent Orientation | July 27, 2026\nClasses Begin | August 3, 2026\nMid-Semester Exams | Sep",
+          "Hostel Allotment Circular 2026 | Fee Schedule\nHostel room allotment for the 2026-27 academic session will be conducted online. Hostel main gates close at 11:00 PM on w\nTABLE: Hostel & Mess Fee Schedule 2026-27\nRoom Category | Annual Room Rent | Semester Mess Advance\nSingle Occupancy | INR 48,000 | I",
+          "Merit Scholarship Addendum 2026\nBy order of the Scholarship Committee, the annual family income ceiling for the Merit Scholarship 2026 has been revised up"
+        ],
+        "retrieved_pages": [
+          {
+            "document": "academic_calendar_2026_27.pdf",
+            "page": 1,
+            "score": 0.61
+          },
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 1,
+            "score": 0.2484
+          },
+          {
+            "document": "merit_scholarship_addendum_2026.pdf",
+            "page": 1,
+            "score": 0.2176
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 1,
+            "score": 0.1979
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 2,
+            "score": 0.1759
+          }
+        ],
+        "abstained": false,
+        "top_score": 0.61,
+        "answer_correct": true,
+        "citation_correct": true,
+        "latency_ms": 0.127,
+        "error": null
+      },
+      {
+        "id": "q22",
+        "category": "multi_page",
+        "question": "During what hours are visitors permitted in the hostel reception lounge?",
+        "answerable": true,
+        "reference_answer": "9:00 AM to 7:00 PM",
+        "predicted_answer": "Hostel Refund & Cancellation Policy\nStudents cancelling hostel allotment before commencement of classes receive a 90% refund of room rent. Withdrawals with Hostel Allotment Circular 2026 | Fee Schedule\nHostel room allotment for the 2026-27 academic session will be conducted online. Hostel main gates close at 11:00 PM on w\nTABLE: Hostel & Mess Fee Schedule 2026-27\nRoom Category | Annual Room Rent | Semester Mess Advance\nSingle Occupancy | INR 48,000 | INR 18,000\nDouble Sharing | INR 32,000 | INR ",
+        "retrieved_evidence": [
+          "Hostel Refund & Cancellation Policy\nStudents cancelling hostel allotment before commencement of classes receive a 90% refund of room rent. Withdrawals with",
+          "Hostel Allotment Circular 2026 | Fee Schedule\nHostel room allotment for the 2026-27 academic session will be conducted online. Hostel main gates close at 11:00 PM on w\nTABLE: Hostel & Mess Fee Schedule 2026-27\nRoom Category | Annual Room Rent | Semester Mess Advance\nSingle Occupancy | INR 48,000 | I",
+          "Scholarship Grant Tiers | Required Documents\nSelected scholars receive tuition waivers and an annual book stipend. Required documents include a Bonafide Certificate, T\nTABLE: Merit Scholarship Tiers 2026\nCGPA Band | Tuition Waiver | Annual Book Stipend\n9.00 and above | 100% | INR 50,000\n8.50 to 8.99"
+        ],
+        "retrieved_pages": [
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 2,
+            "score": 0.2249
+          },
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 1,
+            "score": 0.182
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 2,
+            "score": 0.1058
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 1,
+            "score": 0.0
+          },
+          {
+            "document": "merit_scholarship_addendum_2026.pdf",
+            "page": 1,
+            "score": 0.0
+          }
+        ],
+        "abstained": false,
+        "top_score": 0.2249,
+        "answer_correct": false,
+        "citation_correct": true,
+        "latency_ms": 0.135,
+        "error": null
+      },
+      {
+        "id": "q23",
+        "category": "multi_page",
+        "question": "Which degree programs are eligible for the Merit Scholarship 2026?",
+        "answerable": true,
+        "reference_answer": "Full-time undergraduate B.Tech and B.Sc programs",
+        "predicted_answer": "Merit Scholarship Notice 2026 | Eligibility Criteria\nThe National Institute Merit Scholarship 2026 is open to full-time undergraduate students in B.Tech and B.Sc programs. App Merit Scholarship Addendum 2026\nBy order of the Scholarship Committee, the annual family income ceiling for the Merit Scholarship 2026 has been revised up",
+        "retrieved_evidence": [
+          "Merit Scholarship Notice 2026 | Eligibility Criteria\nThe National Institute Merit Scholarship 2026 is open to full-time undergraduate students in B.Tech and B.Sc programs. App",
+          "Merit Scholarship Addendum 2026\nBy order of the Scholarship Committee, the annual family income ceiling for the Merit Scholarship 2026 has been revised up",
+          "Scholarship Grant Tiers | Required Documents\nSelected scholars receive tuition waivers and an annual book stipend. Required documents include a Bonafide Certificate, T\nTABLE: Merit Scholarship Tiers 2026\nCGPA Band | Tuition Waiver | Annual Book Stipend\n9.00 and above | 100% | INR 50,000\n8.50 to 8.99"
+        ],
+        "retrieved_pages": [
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 1,
+            "score": 0.5193
+          },
+          {
+            "document": "merit_scholarship_addendum_2026.pdf",
+            "page": 1,
+            "score": 0.4289
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 2,
+            "score": 0.2963
+          },
+          {
+            "document": "academic_calendar_2026_27.pdf",
+            "page": 1,
+            "score": 0.2376
+          },
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 1,
+            "score": 0.1798
+          }
+        ],
+        "abstained": false,
+        "top_score": 0.5193,
+        "answer_correct": true,
+        "citation_correct": true,
+        "latency_ms": 0.125,
+        "error": null
+      },
+      {
+        "id": "q24",
+        "category": "multi_page",
+        "question": "Within how many days of recovery must hospital records be submitted for attendance condonation?",
+        "answerable": true,
+        "reference_answer": "Within 7 days of recovery",
+        "predicted_answer": "Academic Calendar 2026-27 | Key Dates\nMinimum 75% classroom attendance is mandatory to appear in End-Semester examinations. Medical condonation of up to \nTABLE: Autumn Semester 2026 Schedule\nMilestone | Dates\nStudent Orientation | July 27, 2026\nClasses Begin | August 3, 2026\nMid-Semester Exams | September 21 - 26, 2026\nEnd-Semester Exams | November 23 - December 4, 2026 Merit Scholarship Notice 2026 | Eligibility Criteria\nThe National Institute Merit Scholarship 2026 is open to full-time undergr",
+        "retrieved_evidence": [
+          "Academic Calendar 2026-27 | Key Dates\nMinimum 75% classroom attendance is mandatory to appear in End-Semester examinations. Medical condonation of up to \nTABLE: Autumn Semester 2026 Schedule\nMilestone | Dates\nStudent Orientation | July 27, 2026\nClasses Begin | August 3, 2026\nMid-Semester Exams | Sep",
+          "Merit Scholarship Notice 2026 | Eligibility Criteria\nThe National Institute Merit Scholarship 2026 is open to full-time undergraduate students in B.Tech and B.Sc programs. App",
+          "Merit Scholarship Addendum 2026\nBy order of the Scholarship Committee, the annual family income ceiling for the Merit Scholarship 2026 has been revised up"
+        ],
+        "retrieved_pages": [
+          {
+            "document": "academic_calendar_2026_27.pdf",
+            "page": 1,
+            "score": 0.2708
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 1,
+            "score": 0.1124
+          },
+          {
+            "document": "merit_scholarship_addendum_2026.pdf",
+            "page": 1,
+            "score": 0.0
+          },
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 2,
+            "score": 0.0
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 2,
+            "score": 0.0
+          }
+        ],
+        "abstained": false,
+        "top_score": 0.2708,
+        "answer_correct": false,
+        "citation_correct": true,
+        "latency_ms": 0.166,
+        "error": null
+      },
+      {
+        "id": "q25",
+        "category": "conflict",
+        "question": "What is the revised family income ceiling in the Merit Scholarship Addendum 2026?",
+        "answerable": true,
+        "reference_answer": "INR 6,00,000",
+        "predicted_answer": "Merit Scholarship Addendum 2026\nBy order of the Scholarship Committee, the annual family income ceiling for the Merit Scholarship 2026 has been revised up Merit Scholarship Notice 2026 | Eligibility Criteria\nThe National Institute Merit Scholarship 2026 is open to full-time undergraduate students in B.Tech and B.Sc programs. App",
+        "retrieved_evidence": [
+          "Merit Scholarship Addendum 2026\nBy order of the Scholarship Committee, the annual family income ceiling for the Merit Scholarship 2026 has been revised up",
+          "Merit Scholarship Notice 2026 | Eligibility Criteria\nThe National Institute Merit Scholarship 2026 is open to full-time undergraduate students in B.Tech and B.Sc programs. App",
+          "Scholarship Grant Tiers | Required Documents\nSelected scholars receive tuition waivers and an annual book stipend. Required documents include a Bonafide Certificate, T\nTABLE: Merit Scholarship Tiers 2026\nCGPA Band | Tuition Waiver | Annual Book Stipend\n9.00 and above | 100% | INR 50,000\n8.50 to 8.99"
+        ],
+        "retrieved_pages": [
+          {
+            "document": "merit_scholarship_addendum_2026.pdf",
+            "page": 1,
+            "score": 0.7999
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 1,
+            "score": 0.3304
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 2,
+            "score": 0.2504
+          },
+          {
+            "document": "academic_calendar_2026_27.pdf",
+            "page": 1,
+            "score": 0.2189
+          },
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 1,
+            "score": 0.1679
+          }
+        ],
+        "abstained": false,
+        "top_score": 0.7999,
+        "answer_correct": false,
+        "citation_correct": true,
+        "latency_ms": 0.162,
+        "error": null
+      },
+      {
+        "id": "q26",
+        "category": "conflict",
+        "question": "What is the extended application deadline in the Merit Scholarship Addendum 2026?",
+        "answerable": true,
+        "reference_answer": "October 30, 2026",
+        "predicted_answer": "Merit Scholarship Addendum 2026\nBy order of the Scholarship Committee, the annual family income ceiling for the Merit Scholarship 2026 has been revised up Merit Scholarship Notice 2026 | Eligibility Criteria\nThe National Institute Merit Scholarship 2026 is open to full-time undergraduate students in B.Tech and B.Sc programs. App",
+        "retrieved_evidence": [
+          "Merit Scholarship Addendum 2026\nBy order of the Scholarship Committee, the annual family income ceiling for the Merit Scholarship 2026 has been revised up",
+          "Merit Scholarship Notice 2026 | Eligibility Criteria\nThe National Institute Merit Scholarship 2026 is open to full-time undergraduate students in B.Tech and B.Sc programs. App",
+          "Scholarship Grant Tiers | Required Documents\nSelected scholars receive tuition waivers and an annual book stipend. Required documents include a Bonafide Certificate, T\nTABLE: Merit Scholarship Tiers 2026\nCGPA Band | Tuition Waiver | Annual Book Stipend\n9.00 and above | 100% | INR 50,000\n8.50 to 8.99"
+        ],
+        "retrieved_pages": [
+          {
+            "document": "merit_scholarship_addendum_2026.pdf",
+            "page": 1,
+            "score": 0.5186
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 1,
+            "score": 0.3335
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 2,
+            "score": 0.2842
+          },
+          {
+            "document": "academic_calendar_2026_27.pdf",
+            "page": 1,
+            "score": 0.256
+          },
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 1,
+            "score": 0.1655
+          }
+        ],
+        "abstained": false,
+        "top_score": 0.5186,
+        "answer_correct": false,
+        "citation_correct": true,
+        "latency_ms": 0.14,
+        "error": null
+      },
+      {
+        "id": "q27",
+        "category": "conflict",
+        "question": "Did the Merit Scholarship Addendum change the minimum CGPA threshold?",
+        "answerable": true,
+        "reference_answer": "No, all CGPA thresholds remain unchanged.",
+        "predicted_answer": "Merit Scholarship Addendum 2026\nBy order of the Scholarship Committee, the annual family income ceiling for the Merit Scholarship 2026 has been revised up Scholarship Grant Tiers | Required Documents\nSelected scholars receive tuition waivers and an annual book stipend. Required documents include a Bonafide Certificate, T\nTABLE: Merit Scholarship Tiers 2026\nCGPA Band | Tuition Waiver | Annual Book Stipend\n9.00 and above | 100% | INR 50,000\n8.50 to 8.99 | 75% | INR 35,000\n8.00 to 8.49 | 50% | INR ",
+        "retrieved_evidence": [
+          "Merit Scholarship Addendum 2026\nBy order of the Scholarship Committee, the annual family income ceiling for the Merit Scholarship 2026 has been revised up",
+          "Scholarship Grant Tiers | Required Documents\nSelected scholars receive tuition waivers and an annual book stipend. Required documents include a Bonafide Certificate, T\nTABLE: Merit Scholarship Tiers 2026\nCGPA Band | Tuition Waiver | Annual Book Stipend\n9.00 and above | 100% | INR 50,000\n8.50 to 8.99",
+          "Merit Scholarship Notice 2026 | Eligibility Criteria\nThe National Institute Merit Scholarship 2026 is open to full-time undergraduate students in B.Tech and B.Sc programs. App"
+        ],
+        "retrieved_pages": [
+          {
+            "document": "merit_scholarship_addendum_2026.pdf",
+            "page": 1,
+            "score": 0.4238
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 2,
+            "score": 0.3161
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 1,
+            "score": 0.2555
+          },
+          {
+            "document": "academic_calendar_2026_27.pdf",
+            "page": 1,
+            "score": 0.2277
+          },
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 1,
+            "score": 0.1013
+          }
+        ],
+        "abstained": false,
+        "top_score": 0.4238,
+        "answer_correct": false,
+        "citation_correct": true,
+        "latency_ms": 0.135,
+        "error": null
+      },
+      {
+        "id": "q28",
+        "category": "unanswerable",
+        "question": "What is the parking fee for electric scooters on campus?",
+        "answerable": false,
+        "reference_answer": "Not found",
+        "predicted_answer": "Hostel Allotment Circular 2026 | Fee Schedule\nHostel room allotment for the 2026-27 academic session will be conducted online. Hostel main gates close at 11:00 PM on w\nTABLE: Hostel & Mess Fee Schedule 2026-27\nRoom Category | Annual Room Rent | Semester Mess Advance\nSingle Occupancy | INR 48,000 | INR 18,000\nDouble Sharing | INR 32,000 | INR 18,000\nTriple Sharing | INR 24,000 | INR 18,000 Hostel Refund & Cancellation Policy\nStudents cancelling hostel allotment before commencement of classes rece",
+        "retrieved_evidence": [
+          "Hostel Allotment Circular 2026 | Fee Schedule\nHostel room allotment for the 2026-27 academic session will be conducted online. Hostel main gates close at 11:00 PM on w\nTABLE: Hostel & Mess Fee Schedule 2026-27\nRoom Category | Annual Room Rent | Semester Mess Advance\nSingle Occupancy | INR 48,000 | I",
+          "Hostel Refund & Cancellation Policy\nStudents cancelling hostel allotment before commencement of classes receive a 90% refund of room rent. Withdrawals with",
+          "Merit Scholarship Notice 2026 | Eligibility Criteria\nThe National Institute Merit Scholarship 2026 is open to full-time undergraduate students in B.Tech and B.Sc programs. App"
+        ],
+        "retrieved_pages": [
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 1,
+            "score": 0.2376
+          },
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 2,
+            "score": 0.1433
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 1,
+            "score": 0.1187
+          },
+          {
+            "document": "merit_scholarship_addendum_2026.pdf",
+            "page": 1,
+            "score": 0.1159
+          },
+          {
+            "document": "academic_calendar_2026_27.pdf",
+            "page": 1,
+            "score": 0.0
+          }
+        ],
+        "abstained": false,
+        "top_score": 0.2376,
+        "answer_correct": false,
+        "citation_correct": false,
+        "latency_ms": 0.111,
+        "error": null
+      },
+      {
+        "id": "q29",
+        "category": "unanswerable",
+        "question": "Who is the current Chairperson of the Sports Council?",
+        "answerable": false,
+        "reference_answer": "Not found",
+        "predicted_answer": "I could not find sufficient evidence in the uploaded document to answer this question.",
+        "retrieved_evidence": [
+          "Merit Scholarship Addendum 2026\nBy order of the Scholarship Committee, the annual family income ceiling for the Merit Scholarship 2026 has been revised up",
+          "Hostel Refund & Cancellation Policy\nStudents cancelling hostel allotment before commencement of classes receive a 90% refund of room rent. Withdrawals with",
+          "Academic Calendar 2026-27 | Key Dates\nMinimum 75% classroom attendance is mandatory to appear in End-Semester examinations. Medical condonation of up to \nTABLE: Autumn Semester 2026 Schedule\nMilestone | Dates\nStudent Orientation | July 27, 2026\nClasses Begin | August 3, 2026\nMid-Semester Exams | Sep"
+        ],
+        "retrieved_pages": [
+          {
+            "document": "merit_scholarship_addendum_2026.pdf",
+            "page": 1,
+            "score": 0.121
+          },
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 2,
+            "score": 0.0
+          },
+          {
+            "document": "academic_calendar_2026_27.pdf",
+            "page": 1,
+            "score": 0.0
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 2,
+            "score": 0.0
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 1,
+            "score": 0.0
+          }
+        ],
+        "abstained": true,
+        "top_score": 0.121,
+        "answer_correct": true,
+        "citation_correct": true,
+        "latency_ms": 0.098,
+        "error": null
+      },
+      {
+        "id": "q30",
+        "category": "unanswerable",
+        "question": "What is the Wi-Fi bandwidth limit per student in the library?",
+        "answerable": false,
+        "reference_answer": "Not found",
+        "predicted_answer": "Academic Calendar 2026-27 | Key Dates\nMinimum 75% classroom attendance is mandatory to appear in End-Semester examinations. Medical condonation of up to \nTABLE: Autumn Semester 2026 Schedule\nMilestone | Dates\nStudent Orientation | July 27, 2026\nClasses Begin | August 3, 2026\nMid-Semester Exams | September 21 - 26, 2026\nEnd-Semester Exams | November 23 - December 4, 2026 Merit Scholarship Notice 2026 | Eligibility Criteria\nThe National Institute Merit Scholarship 2026 is open to full-time undergr",
+        "retrieved_evidence": [
+          "Academic Calendar 2026-27 | Key Dates\nMinimum 75% classroom attendance is mandatory to appear in End-Semester examinations. Medical condonation of up to \nTABLE: Autumn Semester 2026 Schedule\nMilestone | Dates\nStudent Orientation | July 27, 2026\nClasses Begin | August 3, 2026\nMid-Semester Exams | Sep",
+          "Merit Scholarship Notice 2026 | Eligibility Criteria\nThe National Institute Merit Scholarship 2026 is open to full-time undergraduate students in B.Tech and B.Sc programs. App",
+          "Hostel Refund & Cancellation Policy\nStudents cancelling hostel allotment before commencement of classes receive a 90% refund of room rent. Withdrawals with"
+        ],
+        "retrieved_pages": [
+          {
+            "document": "academic_calendar_2026_27.pdf",
+            "page": 1,
+            "score": 0.1924
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 1,
+            "score": 0.0
+          },
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 2,
+            "score": 0.0
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 2,
+            "score": 0.0
+          },
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 1,
+            "score": 0.0
+          }
+        ],
+        "abstained": false,
+        "top_score": 0.1924,
+        "answer_correct": false,
+        "citation_correct": false,
+        "latency_ms": 0.133,
+        "error": null
+      },
+      {
+        "id": "q31",
+        "category": "unanswerable",
+        "question": "What is the PhD stipend for Visiting Research Fellows in Chemistry?",
+        "answerable": false,
+        "reference_answer": "Not found",
+        "predicted_answer": "Scholarship Grant Tiers | Required Documents\nSelected scholars receive tuition waivers and an annual book stipend. Required documents include a Bonafide Certificate, T\nTABLE: Merit Scholarship Tiers 2026\nCGPA Band | Tuition Waiver | Annual Book Stipend\n9.00 and above | 100% | INR 50,000\n8.50 to 8.99 | 75% | INR 35,000\n8.00 to 8.49 | 50% | INR 20,000 Hostel Allotment Circular 2026 | Fee Schedule\nHostel room allotment for the 2026-27 academic session will be conducted online. Hostel main gates clo",
+        "retrieved_evidence": [
+          "Scholarship Grant Tiers | Required Documents\nSelected scholars receive tuition waivers and an annual book stipend. Required documents include a Bonafide Certificate, T\nTABLE: Merit Scholarship Tiers 2026\nCGPA Band | Tuition Waiver | Annual Book Stipend\n9.00 and above | 100% | INR 50,000\n8.50 to 8.99",
+          "Hostel Allotment Circular 2026 | Fee Schedule\nHostel room allotment for the 2026-27 academic session will be conducted online. Hostel main gates close at 11:00 PM on w\nTABLE: Hostel & Mess Fee Schedule 2026-27\nRoom Category | Annual Room Rent | Semester Mess Advance\nSingle Occupancy | INR 48,000 | I",
+          "Merit Scholarship Notice 2026 | Eligibility Criteria\nThe National Institute Merit Scholarship 2026 is open to full-time undergraduate students in B.Tech and B.Sc programs. App"
+        ],
+        "retrieved_pages": [
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 2,
+            "score": 0.2527
+          },
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 1,
+            "score": 0.1213
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 1,
+            "score": 0.0
+          },
+          {
+            "document": "merit_scholarship_addendum_2026.pdf",
+            "page": 1,
+            "score": 0.0
+          },
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 2,
+            "score": 0.0
+          }
+        ],
+        "abstained": false,
+        "top_score": 0.2527,
+        "answer_correct": false,
+        "citation_correct": false,
+        "latency_ms": 0.124,
+        "error": null
+      },
+      {
+        "id": "q32",
+        "category": "unanswerable",
+        "question": "What is the orbital inclination of the Chandrayaan-4 lander?",
+        "answerable": false,
+        "reference_answer": "Not found",
+        "predicted_answer": "I could not find sufficient evidence in the uploaded document to answer this question.",
+        "retrieved_evidence": [
+          "Scholarship Grant Tiers | Required Documents\nSelected scholars receive tuition waivers and an annual book stipend. Required documents include a Bonafide Certificate, T\nTABLE: Merit Scholarship Tiers 2026\nCGPA Band | Tuition Waiver | Annual Book Stipend\n9.00 and above | 100% | INR 50,000\n8.50 to 8.99",
+          "Merit Scholarship Notice 2026 | Eligibility Criteria\nThe National Institute Merit Scholarship 2026 is open to full-time undergraduate students in B.Tech and B.Sc programs. App",
+          "Merit Scholarship Addendum 2026\nBy order of the Scholarship Committee, the annual family income ceiling for the Merit Scholarship 2026 has been revised up"
+        ],
+        "retrieved_pages": [
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 2,
+            "score": 0.1254
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 1,
+            "score": 0.1222
+          },
+          {
+            "document": "merit_scholarship_addendum_2026.pdf",
+            "page": 1,
+            "score": 0.0
+          },
+          {
+            "document": "academic_calendar_2026_27.pdf",
+            "page": 1,
+            "score": 0.0
+          },
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 2,
+            "score": 0.0
+          }
+        ],
+        "abstained": true,
+        "top_score": 0.1254,
+        "answer_correct": true,
+        "citation_correct": true,
+        "latency_ms": 0.099,
+        "error": null
+      }
+    ]
+  },
+  "patram": {
+    "pipeline_name": "patram_1_5_fixture_sanity_check",
+    "metrics": {
+      "total_questions": 32,
+      "answerable_questions": 27,
+      "unanswerable_questions": 5,
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.3926,
+      "mrr": 0.9753,
+      "ndcg_at_k": 0.9815,
+      "answer_accuracy": 1.0,
+      "exact_match": 0.6296,
+      "token_f1": 0.1371,
+      "citation_precision": 0.5802,
+      "citation_recall": 1.0,
+      "citation_correctness": 1.0,
+      "abstention_accuracy": 0.9062,
+      "unanswerable_abstention_accuracy": 0.4,
+      "false_abstention_rate": 0.0,
+      "unsupported_answer_rate": 0.6,
+      "coverage": 0.9375,
+      "selective_risk": 0.1,
+      "avg_retrieval_latency_ms": 0.221,
+      "avg_e2e_latency_ms": 0.225
+    },
+    "per_question": [
+      {
+        "id": "q01",
+        "category": "direct_factual",
+        "question": "What is the minimum CGPA required for the Merit Scholarship 2026?",
+        "answerable": true,
+        "reference_answer": "8.0",
+        "predicted_answer": "[Merit Scholarship Notice 2026] The National Institute Merit Scholarship 2026 is open to full-time undergraduate students in B.Tech and B.Sc programs. Applicants must maintain a minimum CGPA of 8.0 with zero active backlogs. Annual family income must be below INR 4,50,000. Applications close on October 15, 2026. [Merit Scholarship Addendum 2026] By order of the Scholarship Committee, the annual family income ceiling for the Merit Scholarship 2026 has been revised upward to INR 6,00,000. The appl",
+        "retrieved_evidence": [
+          "[Merit Scholarship Notice 2026] The National Institute Merit Scholarship 2026 is open to full-time undergraduate students in B.Tech and B.Sc programs. Applicants must maintain a minimum CGPA of 8.0 with zero active backlogs. Annual family income must be below INR 4,50,000. Applications close on Octo",
+          "[Merit Scholarship Addendum 2026] By order of the Scholarship Committee, the annual family income ceiling for the Merit Scholarship 2026 has been revised upward to INR 6,00,000. The application submission deadline is extended to October 30, 2026. All CGPA thresholds remain unchanged.",
+          "Table: Merit Scholarship Tiers 2026\n| CGPA Band | Tuition Waiver | Annual Book Stipend |\n| --- | --- | --- |\n| 9.00 and above | 100% | INR 50,000 |\n| 8.50 to 8.99 | 75% | INR 35,000 |\n| 8.00 to 8.49 | 50% | INR 20,000 |"
+        ],
+        "retrieved_pages": [
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 1,
+            "score": 0.6161
+          },
+          {
+            "document": "merit_scholarship_addendum_2026.pdf",
+            "page": 1,
+            "score": 0.5604
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 2,
+            "score": 0.4641
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 2,
+            "score": 0.367
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 1,
+            "score": 0.3014
+          }
+        ],
+        "abstained": false,
+        "top_score": 0.6161,
+        "answer_correct": true,
+        "citation_correct": true,
+        "latency_ms": 0.198,
+        "error": null
+      },
+      {
+        "id": "q02",
+        "category": "direct_factual",
+        "question": "What is the original annual family income limit in the Merit Scholarship Notice 2026?",
+        "answerable": true,
+        "reference_answer": "INR 4,50,000",
+        "predicted_answer": "[Merit Scholarship Notice 2026] The National Institute Merit Scholarship 2026 is open to full-time undergraduate students in B.Tech and B.Sc programs. Applicants must maintain a minimum CGPA of 8.0 with zero active backlogs. Annual family income must be below INR 4,50,000. Applications close on October 15, 2026. [Merit Scholarship Addendum 2026] By order of the Scholarship Committee, the annual family income ceiling for the Merit Scholarship 2026 has been revised upward to INR 6,00,000. The appl",
+        "retrieved_evidence": [
+          "[Merit Scholarship Notice 2026] The National Institute Merit Scholarship 2026 is open to full-time undergraduate students in B.Tech and B.Sc programs. Applicants must maintain a minimum CGPA of 8.0 with zero active backlogs. Annual family income must be below INR 4,50,000. Applications close on Octo",
+          "[Merit Scholarship Addendum 2026] By order of the Scholarship Committee, the annual family income ceiling for the Merit Scholarship 2026 has been revised upward to INR 6,00,000. The application submission deadline is extended to October 30, 2026. All CGPA thresholds remain unchanged.",
+          "Structured Fields:\nmin_cgpa: 8.0\nincome_limit: INR 4,50,000\ndeadline: October 15, 2026"
+        ],
+        "retrieved_pages": [
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 1,
+            "score": 0.654
+          },
+          {
+            "document": "merit_scholarship_addendum_2026.pdf",
+            "page": 1,
+            "score": 0.5824
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 1,
+            "score": 0.4415
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 2,
+            "score": 0.4026
+          },
+          {
+            "document": "merit_scholarship_addendum_2026.pdf",
+            "page": 1,
+            "score": 0.4012
+          }
+        ],
+        "abstained": false,
+        "top_score": 0.654,
+        "answer_correct": true,
+        "citation_correct": true,
+        "latency_ms": 0.205,
+        "error": null
+      },
+      {
+        "id": "q03",
+        "category": "direct_factual",
+        "question": "Are students with active backlogs eligible for the Merit Scholarship 2026?",
+        "answerable": true,
+        "reference_answer": "No, zero active backlogs are required.",
+        "predicted_answer": "[Merit Scholarship Notice 2026] The National Institute Merit Scholarship 2026 is open to full-time undergraduate students in B.Tech and B.Sc programs. Applicants must maintain a minimum CGPA of 8.0 with zero active backlogs. Annual family income must be below INR 4,50,000. Applications close on October 15, 2026. [Merit Scholarship Addendum 2026] By order of the Scholarship Committee, the annual family income ceiling for the Merit Scholarship 2026 has been revised upward to INR 6,00,000. The appl",
+        "retrieved_evidence": [
+          "[Merit Scholarship Notice 2026] The National Institute Merit Scholarship 2026 is open to full-time undergraduate students in B.Tech and B.Sc programs. Applicants must maintain a minimum CGPA of 8.0 with zero active backlogs. Annual family income must be below INR 4,50,000. Applications close on Octo",
+          "[Merit Scholarship Addendum 2026] By order of the Scholarship Committee, the annual family income ceiling for the Merit Scholarship 2026 has been revised upward to INR 6,00,000. The application submission deadline is extended to October 30, 2026. All CGPA thresholds remain unchanged.",
+          "[Scholarship Grant Tiers] Selected scholars receive tuition waivers and an annual book stipend. Required documents include a Bonafide Certificate, Tehsildar Income Certificate, and latest semester grade sheet. Students receiving any other central government scholarship are not eligible."
+        ],
+        "retrieved_pages": [
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 1,
+            "score": 0.6438
+          },
+          {
+            "document": "merit_scholarship_addendum_2026.pdf",
+            "page": 1,
+            "score": 0.4956
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 2,
+            "score": 0.3996
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 2,
+            "score": 0.3793
+          },
+          {
+            "document": "academic_calendar_2026_27.pdf",
+            "page": 1,
+            "score": 0.268
+          }
+        ],
+        "abstained": false,
+        "top_score": 0.6438,
+        "answer_correct": true,
+        "citation_correct": true,
+        "latency_ms": 0.172,
+        "error": null
+      },
+      {
+        "id": "q04",
+        "category": "direct_factual",
+        "question": "Which documents are required for the Merit Scholarship 2026 application?",
+        "answerable": true,
+        "reference_answer": "Bonafide Certificate, Tehsildar Income Certificate, and latest semester grade sheet.",
+        "predicted_answer": "[Merit Scholarship Addendum 2026] By order of the Scholarship Committee, the annual family income ceiling for the Merit Scholarship 2026 has been revised upward to INR 6,00,000. The application submission deadline is extended to October 30, 2026. All CGPA thresholds remain unchanged. [Merit Scholarship Notice 2026] The National Institute Merit Scholarship 2026 is open to full-time undergraduate students in B.Tech and B.Sc programs. Applicants must maintain a minimum CGPA of 8.0 with zero active ",
+        "retrieved_evidence": [
+          "[Merit Scholarship Addendum 2026] By order of the Scholarship Committee, the annual family income ceiling for the Merit Scholarship 2026 has been revised upward to INR 6,00,000. The application submission deadline is extended to October 30, 2026. All CGPA thresholds remain unchanged.",
+          "[Merit Scholarship Notice 2026] The National Institute Merit Scholarship 2026 is open to full-time undergraduate students in B.Tech and B.Sc programs. Applicants must maintain a minimum CGPA of 8.0 with zero active backlogs. Annual family income must be below INR 4,50,000. Applications close on Octo",
+          "[Scholarship Grant Tiers] Selected scholars receive tuition waivers and an annual book stipend. Required documents include a Bonafide Certificate, Tehsildar Income Certificate, and latest semester grade sheet. Students receiving any other central government scholarship are not eligible."
+        ],
+        "retrieved_pages": [
+          {
+            "document": "merit_scholarship_addendum_2026.pdf",
+            "page": 1,
+            "score": 0.5656
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 1,
+            "score": 0.4862
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 2,
+            "score": 0.4537
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 2,
+            "score": 0.379
+          },
+          {
+            "document": "academic_calendar_2026_27.pdf",
+            "page": 1,
+            "score": 0.2617
+          }
+        ],
+        "abstained": false,
+        "top_score": 0.5656,
+        "answer_correct": true,
+        "citation_correct": true,
+        "latency_ms": 0.163,
+        "error": null
+      },
+      {
+        "id": "q05",
+        "category": "direct_factual",
+        "question": "Can a student combine the Merit Scholarship with another central government scholarship?",
+        "answerable": true,
+        "reference_answer": "No, students receiving another central government scholarship are not eligible.",
+        "predicted_answer": "Structured Fields:\nexclusion_rule: Cannot combine with other central government scholarships [Scholarship Grant Tiers] Selected scholars receive tuition waivers and an annual book stipend. Required documents include a Bonafide Certificate, Tehsildar Income Certificate, and latest semester grade sheet. Students receiving any other central government scholarship are not eligible.",
+        "retrieved_evidence": [
+          "Structured Fields:\nexclusion_rule: Cannot combine with other central government scholarships",
+          "[Scholarship Grant Tiers] Selected scholars receive tuition waivers and an annual book stipend. Required documents include a Bonafide Certificate, Tehsildar Income Certificate, and latest semester grade sheet. Students receiving any other central government scholarship are not eligible.",
+          "[Merit Scholarship Addendum 2026] By order of the Scholarship Committee, the annual family income ceiling for the Merit Scholarship 2026 has been revised upward to INR 6,00,000. The application submission deadline is extended to October 30, 2026. All CGPA thresholds remain unchanged."
+        ],
+        "retrieved_pages": [
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 2,
+            "score": 0.4946
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 2,
+            "score": 0.4606
+          },
+          {
+            "document": "merit_scholarship_addendum_2026.pdf",
+            "page": 1,
+            "score": 0.3949
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 1,
+            "score": 0.3908
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 2,
+            "score": 0.367
+          }
+        ],
+        "abstained": false,
+        "top_score": 0.4946,
+        "answer_correct": true,
+        "citation_correct": true,
+        "latency_ms": 0.184,
+        "error": null
+      },
+      {
+        "id": "q06",
+        "category": "direct_factual",
+        "question": "What is the hostel curfew time on weekdays?",
+        "answerable": true,
+        "reference_answer": "11:00 PM on weekdays",
+        "predicted_answer": "[Hostel Allotment Circular 2026] Hostel room allotment for the 2026-27 academic session will be conducted online. Hostel main gates close at 11:00 PM on weekdays and 11:30 PM on weekends. Visitors are permitted only in the reception lounge between 9:00 AM and 7:00 PM. Structured Fields:\nweekday_curfew: 11:00 PM\nweekend_curfew: 11:30 PM",
+        "retrieved_evidence": [
+          "[Hostel Allotment Circular 2026] Hostel room allotment for the 2026-27 academic session will be conducted online. Hostel main gates close at 11:00 PM on weekdays and 11:30 PM on weekends. Visitors are permitted only in the reception lounge between 9:00 AM and 7:00 PM.",
+          "Structured Fields:\nweekday_curfew: 11:00 PM\nweekend_curfew: 11:30 PM",
+          "[Hostel Refund & Cancellation Policy] Students cancelling hostel allotment before commencement of classes receive a 90% refund of room rent. Withdrawals within 15 days of class commencement receive a 50% refund. No room rent refund is granted after 15 days, though unutilized mess balance is refunded"
+        ],
+        "retrieved_pages": [
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 1,
+            "score": 0.3749
+          },
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 1,
+            "score": 0.349
+          },
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 2,
+            "score": 0.2432
+          },
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 1,
+            "score": 0.2038
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 1,
+            "score": 0.1927
+          }
+        ],
+        "abstained": false,
+        "top_score": 0.3749,
+        "answer_correct": true,
+        "citation_correct": true,
+        "latency_ms": 0.132,
+        "error": null
+      },
+      {
+        "id": "q07",
+        "category": "direct_factual",
+        "question": "What is the hostel curfew time on weekends?",
+        "answerable": true,
+        "reference_answer": "11:30 PM on weekends",
+        "predicted_answer": "[Hostel Allotment Circular 2026] Hostel room allotment for the 2026-27 academic session will be conducted online. Hostel main gates close at 11:00 PM on weekdays and 11:30 PM on weekends. Visitors are permitted only in the reception lounge between 9:00 AM and 7:00 PM. Structured Fields:\nweekday_curfew: 11:00 PM\nweekend_curfew: 11:30 PM",
+        "retrieved_evidence": [
+          "[Hostel Allotment Circular 2026] Hostel room allotment for the 2026-27 academic session will be conducted online. Hostel main gates close at 11:00 PM on weekdays and 11:30 PM on weekends. Visitors are permitted only in the reception lounge between 9:00 AM and 7:00 PM.",
+          "Structured Fields:\nweekday_curfew: 11:00 PM\nweekend_curfew: 11:30 PM",
+          "[Hostel Refund & Cancellation Policy] Students cancelling hostel allotment before commencement of classes receive a 90% refund of room rent. Withdrawals within 15 days of class commencement receive a 50% refund. No room rent refund is granted after 15 days, though unutilized mess balance is refunded"
+        ],
+        "retrieved_pages": [
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 1,
+            "score": 0.3749
+          },
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 1,
+            "score": 0.349
+          },
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 2,
+            "score": 0.2432
+          },
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 1,
+            "score": 0.2045
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 1,
+            "score": 0.1927
+          }
+        ],
+        "abstained": false,
+        "top_score": 0.3749,
+        "answer_correct": true,
+        "citation_correct": true,
+        "latency_ms": 0.126,
+        "error": null
+      },
+      {
+        "id": "q08",
+        "category": "direct_factual",
+        "question": "What is the mandatory minimum classroom attendance for End-Semester exams?",
+        "answerable": true,
+        "reference_answer": "75%",
+        "predicted_answer": "[Academic Calendar 2026-27] Minimum 75% classroom attendance is mandatory to appear in End-Semester examinations. Medical condonation of up to 10% may be approved by the Dean of Academics upon submission of valid hospital records within 7 days of recovery. Table: Autumn Semester 2026 Schedule\n| Milestone | Dates |\n| --- | --- |\n| Student Orientation | July 27, 2026 |\n| Classes Begin | August 3, 2026 |\n| Mid-Semester Exams | September 21 - 26, 2026 |\n| End-Semester Exams | November 23 - December ",
+        "retrieved_evidence": [
+          "[Academic Calendar 2026-27] Minimum 75% classroom attendance is mandatory to appear in End-Semester examinations. Medical condonation of up to 10% may be approved by the Dean of Academics upon submission of valid hospital records within 7 days of recovery.",
+          "Table: Autumn Semester 2026 Schedule\n| Milestone | Dates |\n| --- | --- |\n| Student Orientation | July 27, 2026 |\n| Classes Begin | August 3, 2026 |\n| Mid-Semester Exams | September 21 - 26, 2026 |\n| End-Semester Exams | November 23 - December 4, 2026 |",
+          "Structured Fields:\nmin_attendance: 75%\nmedical_condonation_max: 10%"
+        ],
+        "retrieved_pages": [
+          {
+            "document": "academic_calendar_2026_27.pdf",
+            "page": 1,
+            "score": 0.5981
+          },
+          {
+            "document": "academic_calendar_2026_27.pdf",
+            "page": 1,
+            "score": 0.4363
+          },
+          {
+            "document": "academic_calendar_2026_27.pdf",
+            "page": 1,
+            "score": 0.2878
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 2,
+            "score": 0.172
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 1,
+            "score": 0.1525
+          }
+        ],
+        "abstained": false,
+        "top_score": 0.5981,
+        "answer_correct": true,
+        "citation_correct": true,
+        "latency_ms": 0.179,
+        "error": null
+      },
+      {
+        "id": "q09",
+        "category": "table",
+        "question": "What tuition waiver and annual book stipend does a student with 9.2 CGPA receive?",
+        "answerable": true,
+        "reference_answer": "100% tuition waiver and INR 50,000 annual book stipend",
+        "predicted_answer": "Table: Merit Scholarship Tiers 2026\n| CGPA Band | Tuition Waiver | Annual Book Stipend |\n| --- | --- | --- |\n| 9.00 and above | 100% | INR 50,000 |\n| 8.50 to 8.99 | 75% | INR 35,000 |\n| 8.00 to 8.49 | 50% | INR 20,000 | [Scholarship Grant Tiers] Selected scholars receive tuition waivers and an annual book stipend. Required documents include a Bonafide Certificate, Tehsildar Income Certificate, and latest semester grade sheet. Students receiving any other central government scholarship are not el",
+        "retrieved_evidence": [
+          "Table: Merit Scholarship Tiers 2026\n| CGPA Band | Tuition Waiver | Annual Book Stipend |\n| --- | --- | --- |\n| 9.00 and above | 100% | INR 50,000 |\n| 8.50 to 8.99 | 75% | INR 35,000 |\n| 8.00 to 8.49 | 50% | INR 20,000 |",
+          "[Scholarship Grant Tiers] Selected scholars receive tuition waivers and an annual book stipend. Required documents include a Bonafide Certificate, Tehsildar Income Certificate, and latest semester grade sheet. Students receiving any other central government scholarship are not eligible.",
+          "[Hostel Refund & Cancellation Policy] Students cancelling hostel allotment before commencement of classes receive a 90% refund of room rent. Withdrawals within 15 days of class commencement receive a 50% refund. No room rent refund is granted after 15 days, though unutilized mess balance is refunded"
+        ],
+        "retrieved_pages": [
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 2,
+            "score": 0.5705
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 2,
+            "score": 0.4832
+          },
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 2,
+            "score": 0.2631
+          },
+          {
+            "document": "merit_scholarship_addendum_2026.pdf",
+            "page": 1,
+            "score": 0.2423
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 1,
+            "score": 0.2285
+          }
+        ],
+        "abstained": false,
+        "top_score": 0.5705,
+        "answer_correct": true,
+        "citation_correct": true,
+        "latency_ms": 0.182,
+        "error": null
+      },
+      {
+        "id": "q10",
+        "category": "table",
+        "question": "What is the annual book stipend for the 8.50 to 8.99 CGPA band?",
+        "answerable": true,
+        "reference_answer": "INR 35,000",
+        "predicted_answer": "Table: Merit Scholarship Tiers 2026\n| CGPA Band | Tuition Waiver | Annual Book Stipend |\n| --- | --- | --- |\n| 9.00 and above | 100% | INR 50,000 |\n| 8.50 to 8.99 | 75% | INR 35,000 |\n| 8.00 to 8.49 | 50% | INR 20,000 | [Scholarship Grant Tiers] Selected scholars receive tuition waivers and an annual book stipend. Required documents include a Bonafide Certificate, Tehsildar Income Certificate, and latest semester grade sheet. Students receiving any other central government scholarship are not el",
+        "retrieved_evidence": [
+          "Table: Merit Scholarship Tiers 2026\n| CGPA Band | Tuition Waiver | Annual Book Stipend |\n| --- | --- | --- |\n| 9.00 and above | 100% | INR 50,000 |\n| 8.50 to 8.99 | 75% | INR 35,000 |\n| 8.00 to 8.49 | 50% | INR 20,000 |",
+          "[Scholarship Grant Tiers] Selected scholars receive tuition waivers and an annual book stipend. Required documents include a Bonafide Certificate, Tehsildar Income Certificate, and latest semester grade sheet. Students receiving any other central government scholarship are not eligible.",
+          "Structured Fields:\nmin_cgpa: 8.0\nincome_limit: INR 4,50,000\ndeadline: October 15, 2026"
+        ],
+        "retrieved_pages": [
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 2,
+            "score": 0.6662
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 2,
+            "score": 0.3912
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 1,
+            "score": 0.299
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 1,
+            "score": 0.2965
+          },
+          {
+            "document": "merit_scholarship_addendum_2026.pdf",
+            "page": 1,
+            "score": 0.2393
+          }
+        ],
+        "abstained": false,
+        "top_score": 0.6662,
+        "answer_correct": true,
+        "citation_correct": true,
+        "latency_ms": 0.161,
+        "error": null
+      },
+      {
+        "id": "q11",
+        "category": "table",
+        "question": "What tuition waiver applies to a CGPA of 8.2?",
+        "answerable": true,
+        "reference_answer": "50% tuition waiver and INR 20,000 stipend",
+        "predicted_answer": "Table: Merit Scholarship Tiers 2026\n| CGPA Band | Tuition Waiver | Annual Book Stipend |\n| --- | --- | --- |\n| 9.00 and above | 100% | INR 50,000 |\n| 8.50 to 8.99 | 75% | INR 35,000 |\n| 8.00 to 8.49 | 50% | INR 20,000 | Structured Fields:\nmin_cgpa: 8.0\nincome_limit: INR 4,50,000\ndeadline: October 15, 2026",
+        "retrieved_evidence": [
+          "Table: Merit Scholarship Tiers 2026\n| CGPA Band | Tuition Waiver | Annual Book Stipend |\n| --- | --- | --- |\n| 9.00 and above | 100% | INR 50,000 |\n| 8.50 to 8.99 | 75% | INR 35,000 |\n| 8.00 to 8.49 | 50% | INR 20,000 |",
+          "Structured Fields:\nmin_cgpa: 8.0\nincome_limit: INR 4,50,000\ndeadline: October 15, 2026",
+          "[Scholarship Grant Tiers] Selected scholars receive tuition waivers and an annual book stipend. Required documents include a Bonafide Certificate, Tehsildar Income Certificate, and latest semester grade sheet. Students receiving any other central government scholarship are not eligible."
+        ],
+        "retrieved_pages": [
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 2,
+            "score": 0.4426
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 1,
+            "score": 0.2779
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 2,
+            "score": 0.2464
+          },
+          {
+            "document": "merit_scholarship_addendum_2026.pdf",
+            "page": 1,
+            "score": 0.2122
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 1,
+            "score": 0.1447
+          }
+        ],
+        "abstained": false,
+        "top_score": 0.4426,
+        "answer_correct": true,
+        "citation_correct": true,
+        "latency_ms": 0.128,
+        "error": null
+      },
+      {
+        "id": "q12",
+        "category": "table",
+        "question": "What is the annual room rent for Single Occupancy in the hostel?",
+        "answerable": true,
+        "reference_answer": "INR 48,000",
+        "predicted_answer": "Table: Hostel & Mess Fee Schedule 2026-27\n| Room Category | Annual Room Rent | Semester Mess Advance |\n| --- | --- | --- |\n| Single Occupancy | INR 48,000 | INR 18,000 |\n| Double Sharing | INR 32,000 | INR 18,000 |\n| Triple Sharing | INR 24,000 | INR 18,000 | [Hostel Refund & Cancellation Policy] Students cancelling hostel allotment before commencement of classes receive a 90% refund of room rent. Withdrawals within 15 days of class commencement receive a 50% refund. No room rent refund is grant",
+        "retrieved_evidence": [
+          "Table: Hostel & Mess Fee Schedule 2026-27\n| Room Category | Annual Room Rent | Semester Mess Advance |\n| --- | --- | --- |\n| Single Occupancy | INR 48,000 | INR 18,000 |\n| Double Sharing | INR 32,000 | INR 18,000 |\n| Triple Sharing | INR 24,000 | INR 18,000 |",
+          "[Hostel Refund & Cancellation Policy] Students cancelling hostel allotment before commencement of classes receive a 90% refund of room rent. Withdrawals within 15 days of class commencement receive a 50% refund. No room rent refund is granted after 15 days, though unutilized mess balance is refunded",
+          "[Hostel Allotment Circular 2026] Hostel room allotment for the 2026-27 academic session will be conducted online. Hostel main gates close at 11:00 PM on weekdays and 11:30 PM on weekends. Visitors are permitted only in the reception lounge between 9:00 AM and 7:00 PM."
+        ],
+        "retrieved_pages": [
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 1,
+            "score": 0.5982
+          },
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 2,
+            "score": 0.4758
+          },
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 1,
+            "score": 0.301
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 2,
+            "score": 0.1949
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 2,
+            "score": 0.1812
+          }
+        ],
+        "abstained": false,
+        "top_score": 0.5982,
+        "answer_correct": true,
+        "citation_correct": true,
+        "latency_ms": 0.176,
+        "error": null
+      },
+      {
+        "id": "q13",
+        "category": "table",
+        "question": "What is the annual room rent for Double Sharing hostel accommodation?",
+        "answerable": true,
+        "reference_answer": "INR 32,000",
+        "predicted_answer": "Table: Hostel & Mess Fee Schedule 2026-27\n| Room Category | Annual Room Rent | Semester Mess Advance |\n| --- | --- | --- |\n| Single Occupancy | INR 48,000 | INR 18,000 |\n| Double Sharing | INR 32,000 | INR 18,000 |\n| Triple Sharing | INR 24,000 | INR 18,000 | [Hostel Refund & Cancellation Policy] Students cancelling hostel allotment before commencement of classes receive a 90% refund of room rent. Withdrawals within 15 days of class commencement receive a 50% refund. No room rent refund is grant",
+        "retrieved_evidence": [
+          "Table: Hostel & Mess Fee Schedule 2026-27\n| Room Category | Annual Room Rent | Semester Mess Advance |\n| --- | --- | --- |\n| Single Occupancy | INR 48,000 | INR 18,000 |\n| Double Sharing | INR 32,000 | INR 18,000 |\n| Triple Sharing | INR 24,000 | INR 18,000 |",
+          "[Hostel Refund & Cancellation Policy] Students cancelling hostel allotment before commencement of classes receive a 90% refund of room rent. Withdrawals within 15 days of class commencement receive a 50% refund. No room rent refund is granted after 15 days, though unutilized mess balance is refunded",
+          "[Hostel Allotment Circular 2026] Hostel room allotment for the 2026-27 academic session will be conducted online. Hostel main gates close at 11:00 PM on weekdays and 11:30 PM on weekends. Visitors are permitted only in the reception lounge between 9:00 AM and 7:00 PM."
+        ],
+        "retrieved_pages": [
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 1,
+            "score": 0.5803
+          },
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 2,
+            "score": 0.4243
+          },
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 1,
+            "score": 0.2985
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 2,
+            "score": 0.1864
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 2,
+            "score": 0.1689
+          }
+        ],
+        "abstained": false,
+        "top_score": 0.5803,
+        "answer_correct": true,
+        "citation_correct": true,
+        "latency_ms": 0.455,
+        "error": null
+      },
+      {
+        "id": "q14",
+        "category": "table",
+        "question": "What is the annual room rent for Triple Sharing hostel rooms?",
+        "answerable": true,
+        "reference_answer": "INR 24,000",
+        "predicted_answer": "Table: Hostel & Mess Fee Schedule 2026-27\n| Room Category | Annual Room Rent | Semester Mess Advance |\n| --- | --- | --- |\n| Single Occupancy | INR 48,000 | INR 18,000 |\n| Double Sharing | INR 32,000 | INR 18,000 |\n| Triple Sharing | INR 24,000 | INR 18,000 | [Hostel Refund & Cancellation Policy] Students cancelling hostel allotment before commencement of classes receive a 90% refund of room rent. Withdrawals within 15 days of class commencement receive a 50% refund. No room rent refund is grant",
+        "retrieved_evidence": [
+          "Table: Hostel & Mess Fee Schedule 2026-27\n| Room Category | Annual Room Rent | Semester Mess Advance |\n| --- | --- | --- |\n| Single Occupancy | INR 48,000 | INR 18,000 |\n| Double Sharing | INR 32,000 | INR 18,000 |\n| Triple Sharing | INR 24,000 | INR 18,000 |",
+          "[Hostel Refund & Cancellation Policy] Students cancelling hostel allotment before commencement of classes receive a 90% refund of room rent. Withdrawals within 15 days of class commencement receive a 50% refund. No room rent refund is granted after 15 days, though unutilized mess balance is refunded",
+          "[Hostel Allotment Circular 2026] Hostel room allotment for the 2026-27 academic session will be conducted online. Hostel main gates close at 11:00 PM on weekdays and 11:30 PM on weekends. Visitors are permitted only in the reception lounge between 9:00 AM and 7:00 PM."
+        ],
+        "retrieved_pages": [
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 1,
+            "score": 0.5689
+          },
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 2,
+            "score": 0.4528
+          },
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 1,
+            "score": 0.3475
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 2,
+            "score": 0.1867
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 2,
+            "score": 0.1704
+          }
+        ],
+        "abstained": false,
+        "top_score": 0.5689,
+        "answer_correct": true,
+        "citation_correct": true,
+        "latency_ms": 0.341,
+        "error": null
+      },
+      {
+        "id": "q15",
+        "category": "table",
+        "question": "What is the semester mess advance across hostel room categories?",
+        "answerable": true,
+        "reference_answer": "INR 18,000",
+        "predicted_answer": "Table: Hostel & Mess Fee Schedule 2026-27\n| Room Category | Annual Room Rent | Semester Mess Advance |\n| --- | --- | --- |\n| Single Occupancy | INR 48,000 | INR 18,000 |\n| Double Sharing | INR 32,000 | INR 18,000 |\n| Triple Sharing | INR 24,000 | INR 18,000 | [Hostel Refund & Cancellation Policy] Students cancelling hostel allotment before commencement of classes receive a 90% refund of room rent. Withdrawals within 15 days of class commencement receive a 50% refund. No room rent refund is grant",
+        "retrieved_evidence": [
+          "Table: Hostel & Mess Fee Schedule 2026-27\n| Room Category | Annual Room Rent | Semester Mess Advance |\n| --- | --- | --- |\n| Single Occupancy | INR 48,000 | INR 18,000 |\n| Double Sharing | INR 32,000 | INR 18,000 |\n| Triple Sharing | INR 24,000 | INR 18,000 |",
+          "[Hostel Refund & Cancellation Policy] Students cancelling hostel allotment before commencement of classes receive a 90% refund of room rent. Withdrawals within 15 days of class commencement receive a 50% refund. No room rent refund is granted after 15 days, though unutilized mess balance is refunded",
+          "[Hostel Allotment Circular 2026] Hostel room allotment for the 2026-27 academic session will be conducted online. Hostel main gates close at 11:00 PM on weekdays and 11:30 PM on weekends. Visitors are permitted only in the reception lounge between 9:00 AM and 7:00 PM."
+        ],
+        "retrieved_pages": [
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 1,
+            "score": 0.5079
+          },
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 2,
+            "score": 0.3845
+          },
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 1,
+            "score": 0.3375
+          },
+          {
+            "document": "academic_calendar_2026_27.pdf",
+            "page": 1,
+            "score": 0.2282
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 2,
+            "score": 0.1858
+          }
+        ],
+        "abstained": false,
+        "top_score": 0.5079,
+        "answer_correct": true,
+        "citation_correct": true,
+        "latency_ms": 0.328,
+        "error": null
+      },
+      {
+        "id": "q16",
+        "category": "table",
+        "question": "When are the Mid-Semester Exams scheduled in Autumn 2026?",
+        "answerable": true,
+        "reference_answer": "September 21 - 26, 2026",
+        "predicted_answer": "Table: Autumn Semester 2026 Schedule\n| Milestone | Dates |\n| --- | --- |\n| Student Orientation | July 27, 2026 |\n| Classes Begin | August 3, 2026 |\n| Mid-Semester Exams | September 21 - 26, 2026 |\n| End-Semester Exams | November 23 - December 4, 2026 | Table: Hostel & Mess Fee Schedule 2026-27\n| Room Category | Annual Room Rent | Semester Mess Advance |\n| --- | --- | --- |\n| Single Occupancy | INR 48,000 | INR 18,000 |\n| Double Sharing | INR 32,000 | INR 18,000 |\n| Triple Sharing | INR 24,000 | ",
+        "retrieved_evidence": [
+          "Table: Autumn Semester 2026 Schedule\n| Milestone | Dates |\n| --- | --- |\n| Student Orientation | July 27, 2026 |\n| Classes Begin | August 3, 2026 |\n| Mid-Semester Exams | September 21 - 26, 2026 |\n| End-Semester Exams | November 23 - December 4, 2026 |",
+          "Table: Hostel & Mess Fee Schedule 2026-27\n| Room Category | Annual Room Rent | Semester Mess Advance |\n| --- | --- | --- |\n| Single Occupancy | INR 48,000 | INR 18,000 |\n| Double Sharing | INR 32,000 | INR 18,000 |\n| Triple Sharing | INR 24,000 | INR 18,000 |",
+          "[Merit Scholarship Notice 2026] The National Institute Merit Scholarship 2026 is open to full-time undergraduate students in B.Tech and B.Sc programs. Applicants must maintain a minimum CGPA of 8.0 with zero active backlogs. Annual family income must be below INR 4,50,000. Applications close on Octo"
+        ],
+        "retrieved_pages": [
+          {
+            "document": "academic_calendar_2026_27.pdf",
+            "page": 1,
+            "score": 0.6724
+          },
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 1,
+            "score": 0.2986
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 1,
+            "score": 0.2502
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 1,
+            "score": 0.2406
+          },
+          {
+            "document": "merit_scholarship_addendum_2026.pdf",
+            "page": 1,
+            "score": 0.2397
+          }
+        ],
+        "abstained": false,
+        "top_score": 0.6724,
+        "answer_correct": true,
+        "citation_correct": true,
+        "latency_ms": 0.304,
+        "error": null
+      },
+      {
+        "id": "q17",
+        "category": "multi_page",
+        "question": "What percentage of hostel room rent is refunded if cancelled before classes begin?",
+        "answerable": true,
+        "reference_answer": "90% refund",
+        "predicted_answer": "[Hostel Refund & Cancellation Policy] Students cancelling hostel allotment before commencement of classes receive a 90% refund of room rent. Withdrawals within 15 days of class commencement receive a 50% refund. No room rent refund is granted after 15 days, though unutilized mess balance is refunded pro-rata. Table: Hostel & Mess Fee Schedule 2026-27\n| Room Category | Annual Room Rent | Semester Mess Advance |\n| --- | --- | --- |\n| Single Occupancy | INR 48,000 | INR 18,000 |\n| Double Sharing | ",
+        "retrieved_evidence": [
+          "[Hostel Refund & Cancellation Policy] Students cancelling hostel allotment before commencement of classes receive a 90% refund of room rent. Withdrawals within 15 days of class commencement receive a 50% refund. No room rent refund is granted after 15 days, though unutilized mess balance is refunded",
+          "Table: Hostel & Mess Fee Schedule 2026-27\n| Room Category | Annual Room Rent | Semester Mess Advance |\n| --- | --- | --- |\n| Single Occupancy | INR 48,000 | INR 18,000 |\n| Double Sharing | INR 32,000 | INR 18,000 |\n| Triple Sharing | INR 24,000 | INR 18,000 |",
+          "Structured Fields:\nrefund_before_classes: 90%\nrefund_within_15_days: 50%"
+        ],
+        "retrieved_pages": [
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 2,
+            "score": 0.5494
+          },
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 1,
+            "score": 0.3592
+          },
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 2,
+            "score": 0.3526
+          },
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 1,
+            "score": 0.315
+          },
+          {
+            "document": "academic_calendar_2026_27.pdf",
+            "page": 1,
+            "score": 0.3149
+          }
+        ],
+        "abstained": false,
+        "top_score": 0.5494,
+        "answer_correct": true,
+        "citation_correct": true,
+        "latency_ms": 0.398,
+        "error": null
+      },
+      {
+        "id": "q18",
+        "category": "multi_page",
+        "question": "What happens to the room rent refund if a student withdraws 20 days after classes start?",
+        "answerable": true,
+        "reference_answer": "No room rent refund after 15 days; unutilized mess balance refunded pro-rata.",
+        "predicted_answer": "[Hostel Refund & Cancellation Policy] Students cancelling hostel allotment before commencement of classes receive a 90% refund of room rent. Withdrawals within 15 days of class commencement receive a 50% refund. No room rent refund is granted after 15 days, though unutilized mess balance is refunded pro-rata. Structured Fields:\nrefund_before_classes: 90%\nrefund_within_15_days: 50%",
+        "retrieved_evidence": [
+          "[Hostel Refund & Cancellation Policy] Students cancelling hostel allotment before commencement of classes receive a 90% refund of room rent. Withdrawals within 15 days of class commencement receive a 50% refund. No room rent refund is granted after 15 days, though unutilized mess balance is refunded",
+          "Structured Fields:\nrefund_before_classes: 90%\nrefund_within_15_days: 50%",
+          "Table: Hostel & Mess Fee Schedule 2026-27\n| Room Category | Annual Room Rent | Semester Mess Advance |\n| --- | --- | --- |\n| Single Occupancy | INR 48,000 | INR 18,000 |\n| Double Sharing | INR 32,000 | INR 18,000 |\n| Triple Sharing | INR 24,000 | INR 18,000 |"
+        ],
+        "retrieved_pages": [
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 2,
+            "score": 0.5495
+          },
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 2,
+            "score": 0.3914
+          },
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 1,
+            "score": 0.2795
+          },
+          {
+            "document": "academic_calendar_2026_27.pdf",
+            "page": 1,
+            "score": 0.2733
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 2,
+            "score": 0.2112
+          }
+        ],
+        "abstained": false,
+        "top_score": 0.5495,
+        "answer_correct": true,
+        "citation_correct": true,
+        "latency_ms": 0.249,
+        "error": null
+      },
+      {
+        "id": "q19",
+        "category": "multi_page",
+        "question": "What is the maximum medical attendance condonation allowed by the Dean of Academics?",
+        "answerable": true,
+        "reference_answer": "Up to 10% medical condonation",
+        "predicted_answer": "[Academic Calendar 2026-27] Minimum 75% classroom attendance is mandatory to appear in End-Semester examinations. Medical condonation of up to 10% may be approved by the Dean of Academics upon submission of valid hospital records within 7 days of recovery. Structured Fields:\nmin_attendance: 75%\nmedical_condonation_max: 10%",
+        "retrieved_evidence": [
+          "[Academic Calendar 2026-27] Minimum 75% classroom attendance is mandatory to appear in End-Semester examinations. Medical condonation of up to 10% may be approved by the Dean of Academics upon submission of valid hospital records within 7 days of recovery.",
+          "Structured Fields:\nmin_attendance: 75%\nmedical_condonation_max: 10%",
+          "Structured Fields:\nexclusion_rule: Cannot combine with other central government scholarships"
+        ],
+        "retrieved_pages": [
+          {
+            "document": "academic_calendar_2026_27.pdf",
+            "page": 1,
+            "score": 0.5495
+          },
+          {
+            "document": "academic_calendar_2026_27.pdf",
+            "page": 1,
+            "score": 0.4523
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 2,
+            "score": 0.1194
+          },
+          {
+            "document": "merit_scholarship_addendum_2026.pdf",
+            "page": 1,
+            "score": 0.114
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 1,
+            "score": 0.0
+          }
+        ],
+        "abstained": false,
+        "top_score": 0.5495,
+        "answer_correct": true,
+        "citation_correct": true,
+        "latency_ms": 0.176,
+        "error": null
+      },
+      {
+        "id": "q20",
+        "category": "multi_page",
+        "question": "When does Student Orientation take place and when do classes begin?",
+        "answerable": true,
+        "reference_answer": "Orientation is July 27, 2026 and classes begin August 3, 2026.",
+        "predicted_answer": "Table: Autumn Semester 2026 Schedule\n| Milestone | Dates |\n| --- | --- |\n| Student Orientation | July 27, 2026 |\n| Classes Begin | August 3, 2026 |\n| Mid-Semester Exams | September 21 - 26, 2026 |\n| End-Semester Exams | November 23 - December 4, 2026 | Structured Fields:\nrefund_before_classes: 90%\nrefund_within_15_days: 50%",
+        "retrieved_evidence": [
+          "Table: Autumn Semester 2026 Schedule\n| Milestone | Dates |\n| --- | --- |\n| Student Orientation | July 27, 2026 |\n| Classes Begin | August 3, 2026 |\n| Mid-Semester Exams | September 21 - 26, 2026 |\n| End-Semester Exams | November 23 - December 4, 2026 |",
+          "Structured Fields:\nrefund_before_classes: 90%\nrefund_within_15_days: 50%",
+          "[Hostel Refund & Cancellation Policy] Students cancelling hostel allotment before commencement of classes receive a 90% refund of room rent. Withdrawals within 15 days of class commencement receive a 50% refund. No room rent refund is granted after 15 days, though unutilized mess balance is refunded"
+        ],
+        "retrieved_pages": [
+          {
+            "document": "academic_calendar_2026_27.pdf",
+            "page": 1,
+            "score": 0.5185
+          },
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 2,
+            "score": 0.2448
+          },
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 2,
+            "score": 0.2129
+          },
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 1,
+            "score": 0.0963
+          },
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 1,
+            "score": 0.0892
+          }
+        ],
+        "abstained": false,
+        "top_score": 0.5185,
+        "answer_correct": true,
+        "citation_correct": true,
+        "latency_ms": 0.232,
+        "error": null
+      },
+      {
+        "id": "q21",
+        "category": "multi_page",
+        "question": "When are End-Semester Exams held in Autumn 2026?",
+        "answerable": true,
+        "reference_answer": "November 23 - December 4, 2026",
+        "predicted_answer": "Table: Autumn Semester 2026 Schedule\n| Milestone | Dates |\n| --- | --- |\n| Student Orientation | July 27, 2026 |\n| Classes Begin | August 3, 2026 |\n| Mid-Semester Exams | September 21 - 26, 2026 |\n| End-Semester Exams | November 23 - December 4, 2026 | [Academic Calendar 2026-27] Minimum 75% classroom attendance is mandatory to appear in End-Semester examinations. Medical condonation of up to 10% may be approved by the Dean of Academics upon submission of valid hospital records within 7 days of ",
+        "retrieved_evidence": [
+          "Table: Autumn Semester 2026 Schedule\n| Milestone | Dates |\n| --- | --- |\n| Student Orientation | July 27, 2026 |\n| Classes Begin | August 3, 2026 |\n| Mid-Semester Exams | September 21 - 26, 2026 |\n| End-Semester Exams | November 23 - December 4, 2026 |",
+          "[Academic Calendar 2026-27] Minimum 75% classroom attendance is mandatory to appear in End-Semester examinations. Medical condonation of up to 10% may be approved by the Dean of Academics upon submission of valid hospital records within 7 days of recovery.",
+          "[Merit Scholarship Addendum 2026] By order of the Scholarship Committee, the annual family income ceiling for the Merit Scholarship 2026 has been revised upward to INR 6,00,000. The application submission deadline is extended to October 30, 2026. All CGPA thresholds remain unchanged."
+        ],
+        "retrieved_pages": [
+          {
+            "document": "academic_calendar_2026_27.pdf",
+            "page": 1,
+            "score": 0.6429
+          },
+          {
+            "document": "academic_calendar_2026_27.pdf",
+            "page": 1,
+            "score": 0.3864
+          },
+          {
+            "document": "merit_scholarship_addendum_2026.pdf",
+            "page": 1,
+            "score": 0.2284
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 1,
+            "score": 0.2236
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 2,
+            "score": 0.2074
+          }
+        ],
+        "abstained": false,
+        "top_score": 0.6429,
+        "answer_correct": true,
+        "citation_correct": true,
+        "latency_ms": 0.355,
+        "error": null
+      },
+      {
+        "id": "q22",
+        "category": "multi_page",
+        "question": "During what hours are visitors permitted in the hostel reception lounge?",
+        "answerable": true,
+        "reference_answer": "9:00 AM to 7:00 PM",
+        "predicted_answer": "[Hostel Allotment Circular 2026] Hostel room allotment for the 2026-27 academic session will be conducted online. Hostel main gates close at 11:00 PM on weekdays and 11:30 PM on weekends. Visitors are permitted only in the reception lounge between 9:00 AM and 7:00 PM. [Hostel Refund & Cancellation Policy] Students cancelling hostel allotment before commencement of classes receive a 90% refund of room rent. Withdrawals within 15 days of class commencement receive a 50% refund. No room rent refund",
+        "retrieved_evidence": [
+          "[Hostel Allotment Circular 2026] Hostel room allotment for the 2026-27 academic session will be conducted online. Hostel main gates close at 11:00 PM on weekdays and 11:30 PM on weekends. Visitors are permitted only in the reception lounge between 9:00 AM and 7:00 PM.",
+          "[Hostel Refund & Cancellation Policy] Students cancelling hostel allotment before commencement of classes receive a 90% refund of room rent. Withdrawals within 15 days of class commencement receive a 50% refund. No room rent refund is granted after 15 days, though unutilized mess balance is refunded",
+          "Table: Hostel & Mess Fee Schedule 2026-27\n| Room Category | Annual Room Rent | Semester Mess Advance |\n| --- | --- | --- |\n| Single Occupancy | INR 48,000 | INR 18,000 |\n| Double Sharing | INR 32,000 | INR 18,000 |\n| Triple Sharing | INR 24,000 | INR 18,000 |"
+        ],
+        "retrieved_pages": [
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 1,
+            "score": 0.5453
+          },
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 2,
+            "score": 0.2184
+          },
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 1,
+            "score": 0.1825
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 2,
+            "score": 0.1059
+          },
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 2,
+            "score": 0.0707
+          }
+        ],
+        "abstained": false,
+        "top_score": 0.5453,
+        "answer_correct": true,
+        "citation_correct": true,
+        "latency_ms": 0.296,
+        "error": null
+      },
+      {
+        "id": "q23",
+        "category": "multi_page",
+        "question": "Which degree programs are eligible for the Merit Scholarship 2026?",
+        "answerable": true,
+        "reference_answer": "Full-time undergraduate B.Tech and B.Sc programs",
+        "predicted_answer": "[Merit Scholarship Notice 2026] The National Institute Merit Scholarship 2026 is open to full-time undergraduate students in B.Tech and B.Sc programs. Applicants must maintain a minimum CGPA of 8.0 with zero active backlogs. Annual family income must be below INR 4,50,000. Applications close on October 15, 2026. [Merit Scholarship Addendum 2026] By order of the Scholarship Committee, the annual family income ceiling for the Merit Scholarship 2026 has been revised upward to INR 6,00,000. The appl",
+        "retrieved_evidence": [
+          "[Merit Scholarship Notice 2026] The National Institute Merit Scholarship 2026 is open to full-time undergraduate students in B.Tech and B.Sc programs. Applicants must maintain a minimum CGPA of 8.0 with zero active backlogs. Annual family income must be below INR 4,50,000. Applications close on Octo",
+          "[Merit Scholarship Addendum 2026] By order of the Scholarship Committee, the annual family income ceiling for the Merit Scholarship 2026 has been revised upward to INR 6,00,000. The application submission deadline is extended to October 30, 2026. All CGPA thresholds remain unchanged.",
+          "Table: Merit Scholarship Tiers 2026\n| CGPA Band | Tuition Waiver | Annual Book Stipend |\n| --- | --- | --- |\n| 9.00 and above | 100% | INR 50,000 |\n| 8.50 to 8.99 | 75% | INR 35,000 |\n| 8.00 to 8.49 | 50% | INR 20,000 |"
+        ],
+        "retrieved_pages": [
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 1,
+            "score": 0.5656
+          },
+          {
+            "document": "merit_scholarship_addendum_2026.pdf",
+            "page": 1,
+            "score": 0.5134
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 2,
+            "score": 0.3944
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 2,
+            "score": 0.3534
+          },
+          {
+            "document": "academic_calendar_2026_27.pdf",
+            "page": 1,
+            "score": 0.2617
+          }
+        ],
+        "abstained": false,
+        "top_score": 0.5656,
+        "answer_correct": true,
+        "citation_correct": true,
+        "latency_ms": 0.275,
+        "error": null
+      },
+      {
+        "id": "q24",
+        "category": "multi_page",
+        "question": "Within how many days of recovery must hospital records be submitted for attendance condonation?",
+        "answerable": true,
+        "reference_answer": "Within 7 days of recovery",
+        "predicted_answer": "[Academic Calendar 2026-27] Minimum 75% classroom attendance is mandatory to appear in End-Semester examinations. Medical condonation of up to 10% may be approved by the Dean of Academics upon submission of valid hospital records within 7 days of recovery. Structured Fields:\nmin_attendance: 75%\nmedical_condonation_max: 10%",
+        "retrieved_evidence": [
+          "[Academic Calendar 2026-27] Minimum 75% classroom attendance is mandatory to appear in End-Semester examinations. Medical condonation of up to 10% may be approved by the Dean of Academics upon submission of valid hospital records within 7 days of recovery.",
+          "Structured Fields:\nmin_attendance: 75%\nmedical_condonation_max: 10%",
+          "Structured Fields:\nrefund_before_classes: 90%\nrefund_within_15_days: 50%"
+        ],
+        "retrieved_pages": [
+          {
+            "document": "academic_calendar_2026_27.pdf",
+            "page": 1,
+            "score": 0.5817
+          },
+          {
+            "document": "academic_calendar_2026_27.pdf",
+            "page": 1,
+            "score": 0.3423
+          },
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 2,
+            "score": 0.3328
+          },
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 2,
+            "score": 0.2683
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 1,
+            "score": 0.2666
+          }
+        ],
+        "abstained": false,
+        "top_score": 0.5817,
+        "answer_correct": true,
+        "citation_correct": true,
+        "latency_ms": 0.359,
+        "error": null
+      },
+      {
+        "id": "q25",
+        "category": "conflict",
+        "question": "What is the revised family income ceiling in the Merit Scholarship Addendum 2026?",
+        "answerable": true,
+        "reference_answer": "INR 6,00,000",
+        "predicted_answer": "[Merit Scholarship Addendum 2026] By order of the Scholarship Committee, the annual family income ceiling for the Merit Scholarship 2026 has been revised upward to INR 6,00,000. The application submission deadline is extended to October 30, 2026. All CGPA thresholds remain unchanged. [Merit Scholarship Notice 2026] The National Institute Merit Scholarship 2026 is open to full-time undergraduate students in B.Tech and B.Sc programs. Applicants must maintain a minimum CGPA of 8.0 with zero active ",
+        "retrieved_evidence": [
+          "[Merit Scholarship Addendum 2026] By order of the Scholarship Committee, the annual family income ceiling for the Merit Scholarship 2026 has been revised upward to INR 6,00,000. The application submission deadline is extended to October 30, 2026. All CGPA thresholds remain unchanged.",
+          "[Merit Scholarship Notice 2026] The National Institute Merit Scholarship 2026 is open to full-time undergraduate students in B.Tech and B.Sc programs. Applicants must maintain a minimum CGPA of 8.0 with zero active backlogs. Annual family income must be below INR 4,50,000. Applications close on Octo",
+          "Table: Merit Scholarship Tiers 2026\n| CGPA Band | Tuition Waiver | Annual Book Stipend |\n| --- | --- | --- |\n| 9.00 and above | 100% | INR 50,000 |\n| 8.50 to 8.99 | 75% | INR 35,000 |\n| 8.00 to 8.49 | 50% | INR 20,000 |"
+        ],
+        "retrieved_pages": [
+          {
+            "document": "merit_scholarship_addendum_2026.pdf",
+            "page": 1,
+            "score": 0.7524
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 1,
+            "score": 0.5338
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 2,
+            "score": 0.3693
+          },
+          {
+            "document": "merit_scholarship_addendum_2026.pdf",
+            "page": 1,
+            "score": 0.3531
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 1,
+            "score": 0.2859
+          }
+        ],
+        "abstained": false,
+        "top_score": 0.7524,
+        "answer_correct": true,
+        "citation_correct": true,
+        "latency_ms": 0.281,
+        "error": null
+      },
+      {
+        "id": "q26",
+        "category": "conflict",
+        "question": "What is the extended application deadline in the Merit Scholarship Addendum 2026?",
+        "answerable": true,
+        "reference_answer": "October 30, 2026",
+        "predicted_answer": "[Merit Scholarship Addendum 2026] By order of the Scholarship Committee, the annual family income ceiling for the Merit Scholarship 2026 has been revised upward to INR 6,00,000. The application submission deadline is extended to October 30, 2026. All CGPA thresholds remain unchanged. [Merit Scholarship Notice 2026] The National Institute Merit Scholarship 2026 is open to full-time undergraduate students in B.Tech and B.Sc programs. Applicants must maintain a minimum CGPA of 8.0 with zero active ",
+        "retrieved_evidence": [
+          "[Merit Scholarship Addendum 2026] By order of the Scholarship Committee, the annual family income ceiling for the Merit Scholarship 2026 has been revised upward to INR 6,00,000. The application submission deadline is extended to October 30, 2026. All CGPA thresholds remain unchanged.",
+          "[Merit Scholarship Notice 2026] The National Institute Merit Scholarship 2026 is open to full-time undergraduate students in B.Tech and B.Sc programs. Applicants must maintain a minimum CGPA of 8.0 with zero active backlogs. Annual family income must be below INR 4,50,000. Applications close on Octo",
+          "Structured Fields:\nrevised_income_limit: INR 6,00,000\nextended_deadline: October 30, 2026"
+        ],
+        "retrieved_pages": [
+          {
+            "document": "merit_scholarship_addendum_2026.pdf",
+            "page": 1,
+            "score": 0.7056
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 1,
+            "score": 0.4484
+          },
+          {
+            "document": "merit_scholarship_addendum_2026.pdf",
+            "page": 1,
+            "score": 0.4056
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 2,
+            "score": 0.3855
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 1,
+            "score": 0.3021
+          }
+        ],
+        "abstained": false,
+        "top_score": 0.7056,
+        "answer_correct": true,
+        "citation_correct": true,
+        "latency_ms": 0.201,
+        "error": null
+      },
+      {
+        "id": "q27",
+        "category": "conflict",
+        "question": "Did the Merit Scholarship Addendum change the minimum CGPA threshold?",
+        "answerable": true,
+        "reference_answer": "No, all CGPA thresholds remain unchanged.",
+        "predicted_answer": "[Merit Scholarship Addendum 2026] By order of the Scholarship Committee, the annual family income ceiling for the Merit Scholarship 2026 has been revised upward to INR 6,00,000. The application submission deadline is extended to October 30, 2026. All CGPA thresholds remain unchanged. [Merit Scholarship Notice 2026] The National Institute Merit Scholarship 2026 is open to full-time undergraduate students in B.Tech and B.Sc programs. Applicants must maintain a minimum CGPA of 8.0 with zero active ",
+        "retrieved_evidence": [
+          "[Merit Scholarship Addendum 2026] By order of the Scholarship Committee, the annual family income ceiling for the Merit Scholarship 2026 has been revised upward to INR 6,00,000. The application submission deadline is extended to October 30, 2026. All CGPA thresholds remain unchanged.",
+          "[Merit Scholarship Notice 2026] The National Institute Merit Scholarship 2026 is open to full-time undergraduate students in B.Tech and B.Sc programs. Applicants must maintain a minimum CGPA of 8.0 with zero active backlogs. Annual family income must be below INR 4,50,000. Applications close on Octo",
+          "Table: Merit Scholarship Tiers 2026\n| CGPA Band | Tuition Waiver | Annual Book Stipend |\n| --- | --- | --- |\n| 9.00 and above | 100% | INR 50,000 |\n| 8.50 to 8.99 | 75% | INR 35,000 |\n| 8.00 to 8.49 | 50% | INR 20,000 |"
+        ],
+        "retrieved_pages": [
+          {
+            "document": "merit_scholarship_addendum_2026.pdf",
+            "page": 1,
+            "score": 0.5115
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 1,
+            "score": 0.4917
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 2,
+            "score": 0.385
+          },
+          {
+            "document": "academic_calendar_2026_27.pdf",
+            "page": 1,
+            "score": 0.2361
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 2,
+            "score": 0.2331
+          }
+        ],
+        "abstained": false,
+        "top_score": 0.5115,
+        "answer_correct": true,
+        "citation_correct": true,
+        "latency_ms": 0.188,
+        "error": null
+      },
+      {
+        "id": "q28",
+        "category": "unanswerable",
+        "question": "What is the parking fee for electric scooters on campus?",
+        "answerable": false,
+        "reference_answer": "Not found",
+        "predicted_answer": "Table: Hostel & Mess Fee Schedule 2026-27\n| Room Category | Annual Room Rent | Semester Mess Advance |\n| --- | --- | --- |\n| Single Occupancy | INR 48,000 | INR 18,000 |\n| Double Sharing | INR 32,000 | INR 18,000 |\n| Triple Sharing | INR 24,000 | INR 18,000 | [Hostel Allotment Circular 2026] Hostel room allotment for the 2026-27 academic session will be conducted online. Hostel main gates close at 11:00 PM on weekdays and 11:30 PM on weekends. Visitors are permitted only in the reception lounge ",
+        "retrieved_evidence": [
+          "Table: Hostel & Mess Fee Schedule 2026-27\n| Room Category | Annual Room Rent | Semester Mess Advance |\n| --- | --- | --- |\n| Single Occupancy | INR 48,000 | INR 18,000 |\n| Double Sharing | INR 32,000 | INR 18,000 |\n| Triple Sharing | INR 24,000 | INR 18,000 |",
+          "[Hostel Allotment Circular 2026] Hostel room allotment for the 2026-27 academic session will be conducted online. Hostel main gates close at 11:00 PM on weekdays and 11:30 PM on weekends. Visitors are permitted only in the reception lounge between 9:00 AM and 7:00 PM.",
+          "Structured Fields:\nrefund_before_classes: 90%\nrefund_within_15_days: 50%"
+        ],
+        "retrieved_pages": [
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 1,
+            "score": 0.2412
+          },
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 1,
+            "score": 0.1186
+          },
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 2,
+            "score": 0.0778
+          },
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 2,
+            "score": 0.076
+          },
+          {
+            "document": "academic_calendar_2026_27.pdf",
+            "page": 1,
+            "score": 0.0647
+          }
+        ],
+        "abstained": false,
+        "top_score": 0.2412,
+        "answer_correct": false,
+        "citation_correct": false,
+        "latency_ms": 0.154,
+        "error": null
+      },
+      {
+        "id": "q29",
+        "category": "unanswerable",
+        "question": "Who is the current Chairperson of the Sports Council?",
+        "answerable": false,
+        "reference_answer": "Not found",
+        "predicted_answer": "I could not find sufficient evidence in the uploaded document to answer this question.",
+        "retrieved_evidence": [
+          "[Merit Scholarship Notice 2026] The National Institute Merit Scholarship 2026 is open to full-time undergraduate students in B.Tech and B.Sc programs. Applicants must maintain a minimum CGPA of 8.0 with zero active backlogs. Annual family income must be below INR 4,50,000. Applications close on Octo",
+          "[Merit Scholarship Addendum 2026] By order of the Scholarship Committee, the annual family income ceiling for the Merit Scholarship 2026 has been revised upward to INR 6,00,000. The application submission deadline is extended to October 30, 2026. All CGPA thresholds remain unchanged.",
+          "Structured Fields:\nmin_attendance: 75%\nmedical_condonation_max: 10%"
+        ],
+        "retrieved_pages": [
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 1,
+            "score": 0.1305
+          },
+          {
+            "document": "merit_scholarship_addendum_2026.pdf",
+            "page": 1,
+            "score": 0.1107
+          },
+          {
+            "document": "academic_calendar_2026_27.pdf",
+            "page": 1,
+            "score": 0.0847
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 1,
+            "score": 0.0
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 2,
+            "score": 0.0
+          }
+        ],
+        "abstained": true,
+        "top_score": 0.1305,
+        "answer_correct": true,
+        "citation_correct": true,
+        "latency_ms": 0.154,
+        "error": null
+      },
+      {
+        "id": "q30",
+        "category": "unanswerable",
+        "question": "What is the Wi-Fi bandwidth limit per student in the library?",
+        "answerable": false,
+        "reference_answer": "Not found",
+        "predicted_answer": "Structured Fields:\nmin_cgpa: 8.0\nincome_limit: INR 4,50,000\ndeadline: October 15, 2026 Structured Fields:\nrevised_income_limit: INR 6,00,000\nextended_deadline: October 30, 2026",
+        "retrieved_evidence": [
+          "Structured Fields:\nmin_cgpa: 8.0\nincome_limit: INR 4,50,000\ndeadline: October 15, 2026",
+          "Structured Fields:\nrevised_income_limit: INR 6,00,000\nextended_deadline: October 30, 2026",
+          "Table: Autumn Semester 2026 Schedule\n| Milestone | Dates |\n| --- | --- |\n| Student Orientation | July 27, 2026 |\n| Classes Begin | August 3, 2026 |\n| Mid-Semester Exams | September 21 - 26, 2026 |\n| End-Semester Exams | November 23 - December 4, 2026 |"
+        ],
+        "retrieved_pages": [
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 1,
+            "score": 0.3134
+          },
+          {
+            "document": "merit_scholarship_addendum_2026.pdf",
+            "page": 1,
+            "score": 0.2851
+          },
+          {
+            "document": "academic_calendar_2026_27.pdf",
+            "page": 1,
+            "score": 0.2231
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 2,
+            "score": 0.1245
+          },
+          {
+            "document": "academic_calendar_2026_27.pdf",
+            "page": 1,
+            "score": 0.0782
+          }
+        ],
+        "abstained": false,
+        "top_score": 0.3134,
+        "answer_correct": false,
+        "citation_correct": false,
+        "latency_ms": 0.176,
+        "error": null
+      },
+      {
+        "id": "q31",
+        "category": "unanswerable",
+        "question": "What is the PhD stipend for Visiting Research Fellows in Chemistry?",
+        "answerable": false,
+        "reference_answer": "Not found",
+        "predicted_answer": "Table: Merit Scholarship Tiers 2026\n| CGPA Band | Tuition Waiver | Annual Book Stipend |\n| --- | --- | --- |\n| 9.00 and above | 100% | INR 50,000 |\n| 8.50 to 8.99 | 75% | INR 35,000 |\n| 8.00 to 8.49 | 50% | INR 20,000 | [Scholarship Grant Tiers] Selected scholars receive tuition waivers and an annual book stipend. Required documents include a Bonafide Certificate, Tehsildar Income Certificate, and latest semester grade sheet. Students receiving any other central government scholarship are not el",
+        "retrieved_evidence": [
+          "Table: Merit Scholarship Tiers 2026\n| CGPA Band | Tuition Waiver | Annual Book Stipend |\n| --- | --- | --- |\n| 9.00 and above | 100% | INR 50,000 |\n| 8.50 to 8.99 | 75% | INR 35,000 |\n| 8.00 to 8.49 | 50% | INR 20,000 |",
+          "[Scholarship Grant Tiers] Selected scholars receive tuition waivers and an annual book stipend. Required documents include a Bonafide Certificate, Tehsildar Income Certificate, and latest semester grade sheet. Students receiving any other central government scholarship are not eligible.",
+          "Structured Fields:\nmin_cgpa: 8.0\nincome_limit: INR 4,50,000\ndeadline: October 15, 2026"
+        ],
+        "retrieved_pages": [
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 2,
+            "score": 0.227
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 2,
+            "score": 0.2253
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 1,
+            "score": 0.1202
+          },
+          {
+            "document": "hostel_allotment_circular_2026.pdf",
+            "page": 1,
+            "score": 0.1116
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 1,
+            "score": 0.1064
+          }
+        ],
+        "abstained": false,
+        "top_score": 0.227,
+        "answer_correct": false,
+        "citation_correct": false,
+        "latency_ms": 0.151,
+        "error": null
+      },
+      {
+        "id": "q32",
+        "category": "unanswerable",
+        "question": "What is the orbital inclination of the Chandrayaan-4 lander?",
+        "answerable": false,
+        "reference_answer": "Not found",
+        "predicted_answer": "I could not find sufficient evidence in the uploaded document to answer this question.",
+        "retrieved_evidence": [
+          "Structured Fields:\nrevised_income_limit: INR 6,00,000\nextended_deadline: October 30, 2026",
+          "[Scholarship Grant Tiers] Selected scholars receive tuition waivers and an annual book stipend. Required documents include a Bonafide Certificate, Tehsildar Income Certificate, and latest semester grade sheet. Students receiving any other central government scholarship are not eligible.",
+          "[Merit Scholarship Notice 2026] The National Institute Merit Scholarship 2026 is open to full-time undergraduate students in B.Tech and B.Sc programs. Applicants must maintain a minimum CGPA of 8.0 with zero active backlogs. Annual family income must be below INR 4,50,000. Applications close on Octo"
+        ],
+        "retrieved_pages": [
+          {
+            "document": "merit_scholarship_addendum_2026.pdf",
+            "page": 1,
+            "score": 0.125
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 2,
+            "score": 0.1148
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 1,
+            "score": 0.1133
+          },
+          {
+            "document": "academic_calendar_2026_27.pdf",
+            "page": 1,
+            "score": 0.0887
+          },
+          {
+            "document": "merit_scholarship_2026.pdf",
+            "page": 1,
+            "score": 0.0
+          }
+        ],
+        "abstained": true,
+        "top_score": 0.125,
+        "answer_correct": true,
+        "citation_correct": true,
+        "latency_ms": 0.12,
+        "error": null
+      }
+    ]
+  }
+}
