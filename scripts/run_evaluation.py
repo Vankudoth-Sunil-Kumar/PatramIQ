@@ -1,7 +1,7 @@
 """One-command reproducible evaluation script for PatramIQ (Track 2: Read, Then Retrieve).
 
-Usage:
-    python scripts/run_evaluation.py
+Saves fixture sanity checks to `experiments/fixture_eval_report.json` and genuine
+live Patram 1.5 runs to `experiments/live_eval_report.json`.
 """
 
 from __future__ import annotations
@@ -34,7 +34,12 @@ def main() -> None:
 
     out_dir = REPO_ROOT / "experiments"
     out_dir.mkdir(parents=True, exist_ok=True)
-    out_file = out_dir / "latest_eval_report.json"
+    out_name = (
+        "fixture_eval_report.json"
+        if report["is_simulated_patram"]
+        else "live_eval_report.json"
+    )
+    out_file = out_dir / out_name
     out_file.write_text(json.dumps(report, indent=2), encoding="utf-8")
 
     b = report["baseline"]["metrics"]
@@ -42,20 +47,27 @@ def main() -> None:
 
     print(f"\n=== PatramIQ Reproducible Evaluation ({report['dataset_version']}) ===")
     print(f"Patram Mode: {settings.patram_mode} (Simulated={report['is_simulated_patram']})")
-    print(f"{'Metric':<30} | {'Baseline':>12} | {'Patram 1.5':>12}")
-    print("-" * 60)
+    print(f"{'Metric':<34} | {'Baseline':>10} | {'Patram':>10}")
+    print("-" * 62)
     for key in (
         "recall_at_k",
+        "precision_at_k",
         "mrr",
+        "ndcg_at_k",
         "answer_accuracy",
+        "exact_match",
+        "token_f1",
         "citation_correctness",
         "abstention_accuracy",
+        "unanswerable_abstention_accuracy",
+        "false_abstention_rate",
         "unsupported_answer_rate",
+        "coverage",
+        "selective_risk",
         "avg_retrieval_latency_ms",
-        "avg_e2e_latency_ms",
     ):
-        print(f"{key:<30} | {b[key]:>12} | {p[key]:>12}")
-    print(f"\nSaved full report to: {out_file}")
+        print(f"{key:<34} | {b[key]:>10} | {p[key]:>10}")
+    print(f"\nSaved report to: {out_file}")
 
 
 if __name__ == "__main__":
