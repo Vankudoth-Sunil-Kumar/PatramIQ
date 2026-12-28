@@ -55,10 +55,12 @@ class Settings(BaseSettings):
     answer_model_name: str = ""
     abstention_min_score: float = 0.18
 
-    # Storage paths
+    # Storage & PDF Processing paths
     upload_dir: Path = Path("./data/uploads")
     rendered_pages_dir: Path = Path("./data/rendered_pages")
     index_dir: Path = Path("./data/index")
+    max_upload_size_mb: int = 25
+    pdf_render_dpi: int = 150
 
     def ensure_directories(self) -> None:
         """Create required local storage directories if they do not exist."""
@@ -66,9 +68,12 @@ class Settings(BaseSettings):
             self.upload_dir,
             self.rendered_pages_dir,
             self.index_dir,
-            Path("./data"),
         ):
             directory.mkdir(parents=True, exist_ok=True)
+        if self.database_url.startswith("sqlite:///"):
+            db_path = Path(self.database_url.removeprefix("sqlite:///"))
+            if db_path.parent and str(db_path.parent) != ".":
+                db_path.parent.mkdir(parents=True, exist_ok=True)
 
     def safe_public_summary(self) -> dict:
         """Return non-secret configuration details safe for UI and health endpoints."""
