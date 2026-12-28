@@ -26,9 +26,21 @@ def system_health(
         db_error = str(exc)
 
     patram_status = PatramClient(settings).check_connectivity().model_dump()
+    gpu_info: dict = {"cuda_available": False, "gpu_name": None, "torch_version": None}
+    try:
+        import torch
+
+        gpu_info["torch_version"] = torch.__version__
+        gpu_info["cuda_available"] = bool(torch.cuda.is_available())
+        if gpu_info["cuda_available"]:
+            gpu_info["gpu_name"] = torch.cuda.get_device_name(0)
+    except Exception:
+        pass
+
     return {
         "status": "healthy" if db_ok else "degraded",
         "database": {"healthy": db_ok, "error": db_error},
         "patram": patram_status,
+        "hardware": gpu_info,
         "config": settings.safe_public_summary(),
     }

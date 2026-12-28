@@ -336,6 +336,11 @@ def render_ask() -> None:
         return
 
     collections = sorted({d["collection"] for d in docs})
+    st.caption(
+        "Try asking: *\"What is the minimum CGPA and income limit?\"* · "
+        "*\"What tuition waiver applies to 9.2 CGPA?\"* · "
+        "*\"What is the campus electric scooter parking fee?\"* (unanswerable abstention test)"
+    )
     c1, c2, c3 = st.columns([2, 1, 1])
     with c1:
         question = st.text_input(
@@ -496,8 +501,14 @@ def render_settings() -> None:
         st.markdown("### Patram 1.5 Connectivity")
         st.json(health.get("patram", {}))
     with c2:
-        st.markdown("### Database & Public Config (Secrets Redacted)")
-        st.json({"database": health.get("database", {}), "config": health.get("config", {})})
+        st.markdown("### Hardware, Database & Public Config")
+        st.json(
+            {
+                "hardware": health.get("hardware", {}),
+                "database": health.get("database", {}),
+                "config": health.get("config", {}),
+            }
+        )
 
 
 ROUTER = {
