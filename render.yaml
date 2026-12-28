@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: patramiq-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --app-dir backend
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: PATRAM_MODE
+        value: fixture
+      - key: PATRAM_MODEL_ID
+        value: bharatgenai/Patram1.5-7B
+      - key: ABSTENTION_MIN_SCORE
+        value: "0.28"
+      - key: ALLOWED_ORIGINS
+        value: https://patramiq-web.onrender.com,http://localhost:3000
+
+  - type: web
+    name: patramiq-web
+    runtime: node
+    plan: free
+    rootDir: web
+    buildCommand: npm install && npm run build
+    startCommand: npm run start -- -p $PORT
+    envVars:
+      - key: NEXT_PUBLIC_API_URL
+        value: https://patramiq-api.onrender.com

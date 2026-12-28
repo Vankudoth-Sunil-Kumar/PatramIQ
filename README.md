@@ -1,20 +1,17 @@
-# PatramIQ — Intelligent Document Knowledge Engine
+# PatramIQ 2.0 — The Visual Intelligence Layer for Documents
 
-**Tagline:** *Read Anything. Retrieve Everything. Trust Every Answer.*  
+**Tagline:** *READ DEEPER. RETRIEVE SMARTER. TRUST THE EVIDENCE.*  
 **Hackathon:** BharatGen Patram Innovision — Track 2: *Read, Then Retrieve*  
 **Core Model:** `bharatgenai/Patram1.5-7B`
 
 ---
-
-## Problem & Solution
-Traditional PDF RAG pipelines extract raw text first, breaking tables, losing layout structure, and hallucinating when information is missing. **PatramIQ** renders complex PDFs into page images, extracts structured text, headings, and atomic tables via **BharatGen Patram 1.5**, indexes page-aware chunks with hybrid Dense + BM25 retrieval, and answers questions with verified document/page citations—explicitly abstaining when evidence is insufficient.
 
 ## Architecture
 
 ```text
 User
   ↓
-Streamlit UI (frontend/app.py — 8 Pages)
+Next.js 15 App Router + Three.js 3D UI (web/)
   ↓
 FastAPI Backend (backend/app/main.py)
   ↓
@@ -33,34 +30,38 @@ Evidence Validation, Conflict Detection & Grounded QA (qa_service.py)
 Page-Level Citations / Explicit Abstention
 ```
 
-## Quick Start
+## Quick Start (Local)
 
-```bash
-cp .env.example .env
+### 1. Backend (FastAPI)
+```powershell
 pip install -r backend/requirements.txt
-
-# 1. Run regression & unit tests (16 tests)
 python -m pytest -v
-
-# 2. Generate 4 synthetic sample PDFs
-python scripts/generate_sample_pdfs.py
-
-# 3. Run reproducible 32-question evaluation
 python scripts/run_evaluation.py
-
-# 4. Launch Backend & Frontend
 uvicorn app.main:app --host 127.0.0.1 --port 8000 --app-dir backend
-streamlit run frontend/app.py --server.port 8501
 ```
 
-## Docker Deployment
-CPU-only Docker runs the API, UI, and `fixture` mode. Live `bharatgenai/Patram1.5-7B` BF16 inference requires a 20 GB+ CUDA GPU (`--gpus all`) or a remote `PATRAM_API_BASE_URL` vLLM endpoint.
-
-```bash
-docker compose up --build
+### 2. Frontend (Next.js + Three.js 3D)
+```powershell
+cd web
+npm install
+npm run dev
 ```
+Open **`http://localhost:3000`**.
 
-## Evaluation & Privacy
+---
+
+## Deploying on Render (`render.yaml`)
+
+This repository includes a ready-to-use [`render.yaml`](render.yaml) Blueprint that deploys:
+1. **`patramiq-api`** (Python Web Service — FastAPI)
+2. **`patramiq-web`** (Node Web Service — Next.js 15)
+
+In Render Dashboard:
+1. Click **New → Blueprint** and connect `https://github.com/Vankudoth-Sunil-Kumar/PatramIQ`.
+2. Update `NEXT_PUBLIC_API_URL` on `patramiq-web` and `ALLOWED_ORIGINS` on `patramiq-api` to match your assigned `*.onrender.com` URLs.
+3. For live Patram 1.5 inference, set `PATRAM_MODE=vllm_openai` and `PATRAM_API_BASE_URL` to your remote GPU vLLM endpoint.
+
+## Documentation & Privacy
 - **Privacy:** Uses 100% synthetic institutional PDFs (`data/sample_documents/`). Never upload real Aadhaar, PAN, bank, or medical records.
 - **Reports:** Fixture sanity-check results are saved to [experiments/fixture_eval_report.json](experiments/fixture_eval_report.json). Live Patram 1.5 results will be written to `experiments/live_eval_report.json` when run with `PATRAM_MODE=vllm_openai` or `huggingface_local`.
 - **Docs:** [2-Page Technical Write-Up](docs/TECHNICAL_WRITEUP.md) · [3-Minute Demo Script](docs/DEMO_SCRIPT.md)
