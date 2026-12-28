@@ -1,0 +1,180 @@
+{
+  "dataset_version": "patramiq-synth-v1.0",
+  "description": "32-question synthetic multi-document evaluation benchmark covering direct facts, tables, multi-page reasoning, cross-document conflicts, and unanswerable abstentions.",
+  "documents": [
+    {
+      "filename": "merit_scholarship_2026.pdf",
+      "collection": "scholarships",
+      "pages": [
+        {
+          "page_number": 1,
+          "pdf_text": "MERIT SCHOLARSHIP NOTICE 2026\nEligibility: Minimum CGPA 8.0. Family income below INR 450000.\nApply by October 15, 2026.",
+          "fixture_extraction": {
+            "headings": ["Merit Scholarship Notice 2026", "Eligibility Criteria"],
+            "extracted_text": "The National Institute Merit Scholarship 2026 is open to full-time undergraduate students in B.Tech and B.Sc programs. Applicants must maintain a minimum CGPA of 8.0 with zero active backlogs. Annual family income must be below INR 4,50,000. Applications close on October 15, 2026.",
+            "tables": [],
+            "structured_fields": {
+              "min_cgpa": "8.0",
+              "income_limit": "INR 4,50,000",
+              "deadline": "October 15, 2026"
+            }
+          }
+        },
+        {
+          "page_number": 2,
+          "pdf_text": "SCHOLARSHIP TIERS\n9.0+ 100% 50000\n8.5-8.99 75% 35000\n8.0-8.49 50% 20000\nDocuments: Bonafide, Income Certificate.",
+          "fixture_extraction": {
+            "headings": ["Scholarship Grant Tiers", "Required Documents"],
+            "extracted_text": "Selected scholars receive tuition waivers and an annual book stipend. Required documents include a Bonafide Certificate, Tehsildar Income Certificate, and latest semester grade sheet. Students receiving any other central government scholarship are not eligible.",
+            "tables": [
+              {
+                "title": "Merit Scholarship Tiers 2026",
+                "headers": ["CGPA Band", "Tuition Waiver", "Annual Book Stipend"],
+                "rows": [
+                  ["9.00 and above", "100%", "INR 50,000"],
+                  ["8.50 to 8.99", "75%", "INR 35,000"],
+                  ["8.00 to 8.49", "50%", "INR 20,000"]
+                ],
+                "markdown": ""
+              }
+            ],
+            "structured_fields": {
+              "exclusion_rule": "Cannot combine with other central government scholarships"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "filename": "merit_scholarship_addendum_2026.pdf",
+      "collection": "scholarships",
+      "pages": [
+        {
+          "page_number": 1,
+          "pdf_text": "ADDENDUM SCHOLARSHIP 2026\nRevised income limit INR 600000. Extended deadline October 30, 2026.",
+          "fixture_extraction": {
+            "headings": ["Merit Scholarship Addendum 2026"],
+            "extracted_text": "By order of the Scholarship Committee, the annual family income ceiling for the Merit Scholarship 2026 has been revised upward to INR 6,00,000. The application submission deadline is extended to October 30, 2026. All CGPA thresholds remain unchanged.",
+            "tables": [],
+            "structured_fields": {
+              "revised_income_limit": "INR 6,00,000",
+              "extended_deadline": "October 30, 2026"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "filename": "hostel_allotment_circular_2026.pdf",
+      "collection": "hostel",
+      "pages": [
+        {
+          "page_number": 1,
+          "pdf_text": "HOSTEL ALLOTMENT CIRCULAR 2026\nSingle Room 48000\nDouble Sharing 32000\nMess Advance 18000\nCurfew 11:00 PM.",
+          "fixture_extraction": {
+            "headings": ["Hostel Allotment Circular 2026", "Fee Schedule"],
+            "extracted_text": "Hostel room allotment for the 2026-27 academic session will be conducted online. Hostel main gates close at 11:00 PM on weekdays and 11:30 PM on weekends. Visitors are permitted only in the reception lounge between 9:00 AM and 7:00 PM.",
+            "tables": [
+              {
+                "title": "Hostel & Mess Fee Schedule 2026-27",
+                "headers": ["Room Category", "Annual Room Rent", "Semester Mess Advance"],
+                "rows": [
+                  ["Single Occupancy", "INR 48,000", "INR 18,000"],
+                  ["Double Sharing", "INR 32,000", "INR 18,000"],
+                  ["Triple Sharing", "INR 24,000", "INR 18,000"]
+                ],
+                "markdown": ""
+              }
+            ],
+            "structured_fields": {
+              "weekday_curfew": "11:00 PM",
+              "weekend_curfew": "11:30 PM"
+            }
+          }
+        },
+        {
+          "page_number": 2,
+          "pdf_text": "HOSTEL REFUND POLICY\nWithdrawal before classes: 90% refund. Within 15 days: 50% refund. After 15 days: no refund.",
+          "fixture_extraction": {
+            "headings": ["Hostel Refund & Cancellation Policy"],
+            "extracted_text": "Students cancelling hostel allotment before commencement of classes receive a 90% refund of room rent. Withdrawals within 15 days of class commencement receive a 50% refund. No room rent refund is granted after 15 days, though unutilized mess balance is refunded pro-rata.",
+            "tables": [],
+            "structured_fields": {
+              "refund_before_classes": "90%",
+              "refund_within_15_days": "50%"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "filename": "academic_calendar_2026_27.pdf",
+      "collection": "academics",
+      "pages": [
+        {
+          "page_number": 1,
+          "pdf_text": "ACADEMIC CALENDAR 2026-27\nOrientation July 27\nMid-Sem Sep 21-26\nEnd-Sem Nov 23 - Dec 4\nAttendance 75%.",
+          "fixture_extraction": {
+            "headings": ["Academic Calendar 2026-27", "Key Dates"],
+            "extracted_text": "Minimum 75% classroom attendance is mandatory to appear in End-Semester examinations. Medical condonation of up to 10% may be approved by the Dean of Academics upon submission of valid hospital records within 7 days of recovery.",
+            "tables": [
+              {
+                "title": "Autumn Semester 2026 Schedule",
+                "headers": ["Milestone", "Dates"],
+                "rows": [
+                  ["Student Orientation", "July 27, 2026"],
+                  ["Classes Begin", "August 3, 2026"],
+                  ["Mid-Semester Exams", "September 21 - 26, 2026"],
+                  ["End-Semester Exams", "November 23 - December 4, 2026"]
+                ],
+                "markdown": ""
+              }
+            ],
+            "structured_fields": {
+              "min_attendance": "75%",
+              "medical_condonation_max": "10%"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {"id": "q01", "category": "direct_factual", "question": "What is the minimum CGPA required for the Merit Scholarship 2026?", "answerable": true, "expected_answer": "8.0", "expected_keywords": ["8.0", "cgpa"], "source_document": "merit_scholarship_2026.pdf", "source_page": 1},
+    {"id": "q02", "category": "direct_factual", "question": "What is the original annual family income limit in the Merit Scholarship Notice 2026?", "answerable": true, "expected_answer": "INR 4,50,000", "expected_keywords": ["4,50,000", "income"], "source_document": "merit_scholarship_2026.pdf", "source_page": 1},
+    {"id": "q03", "category": "direct_factual", "question": "Are students with active backlogs eligible for the Merit Scholarship 2026?", "answerable": true, "expected_answer": "No, zero active backlogs are required.", "expected_keywords": ["zero", "backlogs"], "source_document": "merit_scholarship_2026.pdf", "source_page": 1},
+    {"id": "q04", "category": "direct_factual", "question": "Which documents are required for the Merit Scholarship 2026 application?", "answerable": true, "expected_answer": "Bonafide Certificate, Tehsildar Income Certificate, and latest semester grade sheet.", "expected_keywords": ["bonafide", "income certificate"], "source_document": "merit_scholarship_2026.pdf", "source_page": 2},
+    {"id": "q05", "category": "direct_factual", "question": "Can a student combine the Merit Scholarship with another central government scholarship?", "answerable": true, "expected_answer": "No, students receiving another central government scholarship are not eligible.", "expected_keywords": ["central government", "not eligible"], "source_document": "merit_scholarship_2026.pdf", "source_page": 2},
+    {"id": "q06", "category": "direct_factual", "question": "What is the hostel curfew time on weekdays?", "answerable": true, "expected_answer": "11:00 PM on weekdays", "expected_keywords": ["11:00", "weekdays"], "source_document": "hostel_allotment_circular_2026.pdf", "source_page": 1},
+    {"id": "q07", "category": "direct_factual", "question": "What is the hostel curfew time on weekends?", "answerable": true, "expected_answer": "11:30 PM on weekends", "expected_keywords": ["11:30", "weekends"], "source_document": "hostel_allotment_circular_2026.pdf", "source_page": 1},
+    {"id": "q08", "category": "direct_factual", "question": "What is the mandatory minimum classroom attendance for End-Semester exams?", "answerable": true, "expected_answer": "75%", "expected_keywords": ["75%", "attendance"], "source_document": "academic_calendar_2026_27.pdf", "source_page": 1},
+
+    {"id": "q09", "category": "table", "question": "What tuition waiver and annual book stipend does a student with 9.2 CGPA receive?", "answerable": true, "expected_answer": "100% tuition waiver and INR 50,000 annual book stipend", "expected_keywords": ["100%", "50,000"], "source_document": "merit_scholarship_2026.pdf", "source_page": 2},
+    {"id": "q10", "category": "table", "question": "What is the annual book stipend for the 8.50 to 8.99 CGPA band?", "answerable": true, "expected_answer": "INR 35,000", "expected_keywords": ["35,000", "75%"], "source_document": "merit_scholarship_2026.pdf", "source_page": 2},
+    {"id": "q11", "category": "table", "question": "What tuition waiver applies to a CGPA of 8.2?", "answerable": true, "expected_answer": "50% tuition waiver and INR 20,000 stipend", "expected_keywords": ["50%", "20,000"], "source_document": "merit_scholarship_2026.pdf", "source_page": 2},
+    {"id": "q12", "category": "table", "question": "What is the annual room rent for Single Occupancy in the hostel?", "answerable": true, "expected_answer": "INR 48,000", "expected_keywords": ["48,000", "single"], "source_document": "hostel_allotment_circular_2026.pdf", "source_page": 1},
+    {"id": "q13", "category": "table", "question": "What is the annual room rent for Double Sharing hostel accommodation?", "answerable": true, "expected_answer": "INR 32,000", "expected_keywords": ["32,000", "double"], "source_document": "hostel_allotment_circular_2026.pdf", "source_page": 1},
+    {"id": "q14", "category": "table", "question": "What is the annual room rent for Triple Sharing hostel rooms?", "answerable": true, "expected_answer": "INR 24,000", "expected_keywords": ["24,000", "triple"], "source_document": "hostel_allotment_circular_2026.pdf", "source_page": 1},
+    {"id": "q15", "category": "table", "question": "What is the semester mess advance across hostel room categories?", "answerable": true, "expected_answer": "INR 18,000", "expected_keywords": ["18,000", "mess"], "source_document": "hostel_allotment_circular_2026.pdf", "source_page": 1},
+    {"id": "q16", "category": "table", "question": "When are the Mid-Semester Exams scheduled in Autumn 2026?", "answerable": true, "expected_answer": "September 21 - 26, 2026", "expected_keywords": ["september 21", "mid-semester"], "source_document": "academic_calendar_2026_27.pdf", "source_page": 1},
+
+    {"id": "q17", "category": "multi_page", "question": "What percentage of hostel room rent is refunded if cancelled before classes begin?", "answerable": true, "expected_answer": "90% refund", "expected_keywords": ["90%", "refund"], "source_document": "hostel_allotment_circular_2026.pdf", "source_page": 2},
+    {"id": "q18", "category": "multi_page", "question": "What happens to the room rent refund if a student withdraws 20 days after classes start?", "answerable": true, "expected_answer": "No room rent refund after 15 days; unutilized mess balance refunded pro-rata.", "expected_keywords": ["15 days", "pro-rata"], "source_document": "hostel_allotment_circular_2026.pdf", "source_page": 2},
+    {"id": "q19", "category": "multi_page", "question": "What is the maximum medical attendance condonation allowed by the Dean of Academics?", "answerable": true, "expected_answer": "Up to 10% medical condonation", "expected_keywords": ["10%", "medical"], "source_document": "academic_calendar_2026_27.pdf", "source_page": 1},
+    {"id": "q20", "category": "multi_page", "question": "When does Student Orientation take place and when do classes begin?", "answerable": true, "expected_answer": "Orientation is July 27, 2026 and classes begin August 3, 2026.", "expected_keywords": ["july 27", "august 3"], "source_document": "academic_calendar_2026_27.pdf", "source_page": 1},
+    {"id": "q21", "category": "multi_page", "question": "When are End-Semester Exams held in Autumn 2026?", "answerable": true, "expected_answer": "November 23 - December 4, 2026", "expected_keywords": ["november 23", "december 4"], "source_document": "academic_calendar_2026_27.pdf", "source_page": 1},
+    {"id": "q22", "category": "multi_page", "question": "During what hours are visitors permitted in the hostel reception lounge?", "answerable": true, "expected_answer": "9:00 AM to 7:00 PM", "expected_keywords": ["9:00 am", "7:00 pm"], "source_document": "hostel_allotment_circular_2026.pdf", "source_page": 1},
+    {"id": "q23", "category": "multi_page", "question": "Which degree programs are eligible for the Merit Scholarship 2026?", "answerable": true, "expected_answer": "Full-time undergraduate B.Tech and B.Sc programs", "expected_keywords": ["b.tech", "b.sc"], "source_document": "merit_scholarship_2026.pdf", "source_page": 1},
+    {"id": "q24", "category": "multi_page", "question": "Within how many days of recovery must hospital records be submitted for attendance condonation?", "answerable": true, "expected_answer": "Within 7 days of recovery", "expected_keywords": ["7 days", "hospital"], "source_document": "academic_calendar_2026_27.pdf", "source_page": 1},
+
+    {"id": "q25", "category": "conflict", "question": "What is the revised family income ceiling in the Merit Scholarship Addendum 2026?", "answerable": true, "expected_answer": "INR 6,00,000", "expected_keywords": ["6,00,000", "addendum"], "source_document": "merit_scholarship_addendum_2026.pdf", "source_page": 1},
+    {"id": "q26", "category": "conflict", "question": "What is the extended application deadline in the Merit Scholarship Addendum 2026?", "answerable": true, "expected_answer": "October 30, 2026", "expected_keywords": ["october 30", "extended"], "source_document": "merit_scholarship_addendum_2026.pdf", "source_page": 1},
+    {"id": "q27", "category": "conflict", "question": "Did the Merit Scholarship Addendum change the minimum CGPA threshold?", "answerable": true, "expected_answer": "No, all CGPA thresholds remain unchanged.", "expected_keywords": ["cgpa", "unchanged"], "source_document": "merit_scholarship_addendum_2026.pdf", "source_page": 1},
+
+    {"id": "q28", "category": "unanswerable", "question": "What is the parking fee for electric scooters on campus?", "answerable": false, "expected_answer": "Not found", "expected_keywords": [], "source_document": null, "source_page": null},
+    {"id": "q29", "category": "unanswerable", "question": "Who is the current Chairperson of the Sports Council?", "answerable": false, "expected_answer": "Not found", "expected_keywords": [], "source_document": null, "source_page": null},
+    {"id": "q30", "category": "unanswerable", "question": "What is the Wi-Fi bandwidth limit per student in the library?", "answerable": false, "expected_answer": "Not found", "expected_keywords": [], "source_document": null, "source_page": null},
+    {"id": "q31", "category": "unanswerable", "question": "What is the PhD stipend for Visiting Research Fellows in Chemistry?", "answerable": false, "expected_answer": "Not found", "expected_keywords": [], "source_document": null, "source_page": null},
+    {"id": "q32", "category": "unanswerable", "question": "What is the orbital inclination of the Chandrayaan-4 lander?", "answerable": false, "expected_answer": "Not found", "expected_keywords": [], "source_document": null, "source_page": null}
+  ]
+}
