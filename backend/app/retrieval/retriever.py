@@ -15,9 +15,20 @@ from rank_bm25 import BM25Okapi
 from app.retrieval.chunker import PageChunk
 
 
+_STOPWORDS = frozenset({
+    "a", "an", "and", "are", "as", "at", "be", "by", "can", "did", "do",
+    "does", "for", "from", "had", "has", "have", "how", "if", "in", "into",
+    "is", "it", "its", "of", "on", "or", "that", "the", "their", "this",
+    "to", "was", "were", "what", "when", "where", "which", "who", "will",
+    "with", "would",
+})
+
+
 def _tokenize(text: str) -> list[str]:
-    """Lowercase alphanumeric tokenizer for BM25 and hashed dense fallback."""
-    return re.findall(r"[a-z0-9]+", text.lower())
+    """Lowercase alphanumeric tokenizer with stopword removal for BM25 and hashing."""
+    tokens = re.findall(r"[a-z0-9]+", text.lower())
+    filtered = [t for t in tokens if t not in _STOPWORDS and len(t) > 1]
+    return filtered or tokens
 
 
 class HashedDenseEncoder:
@@ -106,15 +117,18 @@ class HybridRetriever:
         dense_sims = self._embeddings @ query_vec
 
         query_tokens = _tokenize(query)
+        query_token_set = set(query_tokens)
         bm25_raw = (
             self._bm25.get_scores(query_tokens)
             if self._bm25 is not None and query_tokens
             else np.zeros(len(self.chunks), dtype=np.float32)
         )
-        max_bm25 = float(np.max(bm25_raw[eligible_indices])) if eligible_indices else 0.0
-        bm25_norm = (
-            bm25_raw / max_bm25 if max_bm25 > 0 else np.zeros_like(bm25_raw, dtype=np.float32)
-        )
+        # Saturating normalization avoids inflating weak single-term matches to 1.0
+        bm25_norm = np.where(
+            bm25_raw > 0,
+            bm25_raw / (bm25_raw + 4.0),
+            0.0,
+        ).astype(np.float32)
 
         # Rank within eligible subset
         dense_ranked = sorted(
@@ -131,17 +145,28 @@ class HybridRetriever:
         for rank_pos, idx in enumerate(bm25_ranked, start=1):
             rrf_scores[idx] = rrf_scores.get(idx, 0.0) + 1.0 / (rrf_k + rank_pos)
 
-        # Blend normalized RRF with direct cosine & BM25 signals for calibrated confidence
+        # Blend dense cosine, saturating BM25, query-term coverage, and RRF
         max_rrf = 2.0 / (rrf_k + 1.0)
         scored: list[tuple[int, float]] = []
         for idx in rrf_scores:
             d_score = max(0.0, float(dense_sims[idx]))
             b_score = max(0.0, float(bm25_norm[idx]))
             rrf_norm = rrf_scores[idx] / max_rrf
-            # Require actual lexical or semantic overlap so unrelated queries score low
-            combined = 0.55 * d_score + 0.35 * b_score + 0.10 * rrf_norm
+            chunk_tokens = set(self._tokenized_corpus[idx])
+            coverage = (
+                len(query_token_set & chunk_tokens) / len(query_token_set)
+                if query_token_set
+                else 0.0
+            )
             if d_score == 0.0 and b_score == 0.0:
                 combined = 0.0
+            else:
+                combined = (
+                    0.40 * d_score
+                    + 0.30 * b_score
+                    + 0.20 * coverage
+                    + 0.10 * rrf_norm
+                )
             scored.append((idx, round(min(1.0, max(0.0, combined)), 4)))
 
         scored.sort(key=lambda item: item[1], reverse=True)
