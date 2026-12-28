@@ -1,101 +1,163 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
-import { Float, Line, Sparkles } from "@react-three/drei";
+import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 
-function DocumentSheet({
-  position,
-  rotation,
-  color,
-  delay = 0,
-}: {
-  position: [number, number, number];
-  rotation: [number, number, number];
-  color: string;
-  delay?: number;
-}) {
-  const meshRef = useRef<THREE.Mesh>(null);
-  useFrame((state) => {
-    if (!meshRef.current) return;
-    meshRef.current.rotation.y =
-      rotation[1] + Math.sin(state.clock.elapsedTime * 0.55 + delay) * 0.12;
-  });
-
-  return (
-    <Float speed={1.6} rotationIntensity={0.25} floatIntensity={0.5}>
-      <mesh ref={meshRef} position={position} rotation={rotation}>
-        <boxGeometry args={[1.35, 1.8, 0.04]} />
-        <meshStandardMaterial
-          color={color}
-          roughness={0.25}
-          metalness={0.35}
-          transparent
-          opacity={0.92}
-        />
-      </mesh>
-    </Float>
-  );
-}
-
-function IntelligenceCore() {
-  const coreRef = useRef<THREE.Group>(null);
-  useFrame((state) => {
-    if (!coreRef.current) return;
-    coreRef.current.rotation.y = state.clock.elapsedTime * 0.22;
-  });
-
-  const connections: Array<[[number, number, number], [number, number, number]]> = useMemo(
-    () => [
-      [[-2.1, 0.5, -0.4], [0, 0.1, 0.4]],
-      [[2.1, -0.2, -0.3], [0, 0.1, 0.4]],
-      [[-1.4, -1.0, 0.3], [0, 0.1, 0.4]],
-      [[1.5, 1.0, 0.2], [0, 0.1, 0.4]],
-    ],
-    []
-  );
-
-  return (
-    <group ref={coreRef}>
-      <DocumentSheet position={[-2.1, 0.5, -0.4]} rotation={[0.1, 0.4, -0.08]} color="#1E293B" delay={0} />
-      <DocumentSheet position={[2.1, -0.2, -0.3]} rotation={[-0.1, -0.4, 0.06]} color="#172554" delay={1.2} />
-      <DocumentSheet position={[-1.4, -1.0, 0.3]} rotation={[0.15, 0.25, 0.05]} color="#134E4A" delay={2.1} />
-      <DocumentSheet position={[1.5, 1.0, 0.2]} rotation={[-0.12, -0.2, -0.05]} color="#1E3A8A" delay={3.0} />
-
-      <Float speed={2.2} floatIntensity={0.35}>
-        <mesh position={[0, 0.1, 0.4]}>
-          <octahedronGeometry args={[0.62, 0]} />
-          <meshStandardMaterial
-            color="#5B8CFF"
-            emissive="#22C7B8"
-            emissiveIntensity={0.55}
-            wireframe
-          />
-        </mesh>
-      </Float>
-
-      {connections.map((pts, i) => (
-        <Line key={i} points={pts} color="#22C7B8" lineWidth={1.2} transparent opacity={0.55} />
-      ))}
-
-      <Sparkles count={45} scale={6} size={1.8} speed={0.35} color="#5B8CFF" />
-    </group>
-  );
-}
-
 export function HeroScene3D() {
-  const [reducedMotion, setReducedMotion] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [fallbackMode, setFallbackMode] = useState(false);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReducedMotion(mq.matches);
-    const onChange = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
+    if (mq.matches) {
+      setFallbackMode(true);
+      return;
+    }
+
+    const container = containerRef.current;
+    if (!container) return;
+
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    } catch {
+      setFallbackMode(true);
+      return;
+    }
+
+    const width = container.clientWidth || 560;
+    const height = container.clientHeight || 400;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+    renderer.setSize(width, height);
+    container.innerHTML = "";
+    container.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
+    camera.position.set(0, 0.2, 5.6);
+
+    scene.add(new THREE.AmbientLight(0xffffff, 0.7));
+    const keyLight = new THREE.DirectionalLight(0x93b4ff, 1.4);
+    keyLight.position.set(4, 5, 4);
+    scene.add(keyLight);
+    const rimLight = new THREE.PointLight(0x22c7b8, 1.1);
+    rimLight.position.set(-3, -2, 3);
+    scene.add(rimLight);
+
+    const group = new THREE.Group();
+    scene.add(group);
+
+    // Floating document sheets
+    const sheetGeo = new THREE.BoxGeometry(1.35, 1.8, 0.04);
+    const sheetSpecs: Array<{
+      pos: [number, number, number];
+      rot: [number, number, number];
+      color: number;
+    }> = [
+      { pos: [-2.05, 0.55, -0.4], rot: [0.1, 0.4, -0.08], color: 0x1e293b },
+      { pos: [2.05, -0.2, -0.3], rot: [-0.1, -0.4, 0.06], color: 0x172554 },
+      { pos: [-1.35, -1.0, 0.3], rot: [0.15, 0.25, 0.05], color: 0x134e4a },
+      { pos: [1.45, 0.95, 0.2], rot: [-0.12, -0.2, -0.05], color: 0x1e3a8a },
+    ];
+
+    const sheets: Array<{ mesh: THREE.Mesh; baseY: number; phase: number }> = [];
+    sheetSpecs.forEach((spec, idx) => {
+      const mat = new THREE.MeshStandardMaterial({
+        color: spec.color,
+        roughness: 0.28,
+        metalness: 0.35,
+        transparent: true,
+        opacity: 0.92,
+      });
+      const mesh = new THREE.Mesh(sheetGeo, mat);
+      mesh.position.set(...spec.pos);
+      mesh.rotation.set(...spec.rot);
+      group.add(mesh);
+      sheets.push({ mesh, baseY: spec.pos[1], phase: idx * 1.4 });
+
+      // Glowing connection line to central core
+      const lineGeo = new THREE.BufferGeometry().setFromPoints([
+        new THREE.Vector3(...spec.pos),
+        new THREE.Vector3(0, 0.1, 0.4),
+      ]);
+      const lineMat = new THREE.LineBasicMaterial({
+        color: 0x22c7b8,
+        transparent: true,
+        opacity: 0.5,
+      });
+      group.add(new THREE.Line(lineGeo, lineMat));
+    });
+
+    // Central intelligence core
+    const coreGeo = new THREE.OctahedronGeometry(0.64, 0);
+    const coreMat = new THREE.MeshStandardMaterial({
+      color: 0x5b8cff,
+      emissive: 0x22c7b8,
+      emissiveIntensity: 0.55,
+      wireframe: true,
+    });
+    const core = new THREE.Mesh(coreGeo, coreMat);
+    core.position.set(0, 0.1, 0.4);
+    group.add(core);
+
+    // Subtle orbital particles
+    const particleCount = 60;
+    const positions = new Float32Array(particleCount * 3);
+    for (let i = 0; i < particleCount; i++) {
+      positions[i * 3] = (Math.random() - 0.5) * 7;
+      positions[i * 3 + 1] = (Math.random() - 0.5) * 5;
+      positions[i * 3 + 2] = (Math.random() - 0.5) * 4;
+    }
+    const particleGeo = new THREE.BufferGeometry();
+    particleGeo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+    const particleMat = new THREE.PointsMaterial({
+      color: 0x5b8cff,
+      size: 0.045,
+      transparent: true,
+      opacity: 0.75,
+    });
+    const particles = new THREE.Points(particleGeo, particleMat);
+    group.add(particles);
+
+    const onResize = () => {
+      if (!container) return;
+      const w = container.clientWidth || 560;
+      const h = container.clientHeight || 400;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    };
+    const resizeObs = new ResizeObserver(onResize);
+    resizeObs.observe(container);
+
+    let rafId = 0;
+    const clock = new THREE.Clock();
+    const animate = () => {
+      const t = clock.getElapsedTime();
+      group.rotation.y = t * 0.22;
+      core.rotation.x = t * 0.35;
+      core.rotation.y = t * 0.5;
+      sheets.forEach((s) => {
+        s.mesh.position.y = s.baseY + Math.sin(t * 1.4 + s.phase) * 0.12;
+      });
+      renderer.render(scene, camera);
+      rafId = requestAnimationFrame(animate);
+    };
+    animate();
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      resizeObs.disconnect();
+      sheetGeo.dispose();
+      coreGeo.dispose();
+      coreMat.dispose();
+      particleGeo.dispose();
+      particleMat.dispose();
+      renderer.dispose();
+    };
   }, []);
 
-  if (reducedMotion) {
+  if (fallbackMode) {
     return (
       <div className="h-full w-full rounded-2xl glass-surface flex items-center justify-center p-8 text-center">
         <div>
@@ -111,13 +173,9 @@ export function HeroScene3D() {
   }
 
   return (
-    <div className="h-full w-full rounded-2xl overflow-hidden border border-[#263449] bg-[#070B14]/80">
-      <Canvas camera={{ position: [0, 0.2, 5.4], fov: 45 }} dpr={[1, 1.75]}>
-        <ambientLight intensity={0.65} />
-        <directionalLight position={[4, 5, 4]} intensity={1.3} color="#93B4FF" />
-        <pointLight position={[-3, -2, 3]} intensity={0.9} color="#22C7B8" />
-        <IntelligenceCore />
-      </Canvas>
-    </div>
+    <div
+      ref={containerRef}
+      className="h-full w-full rounded-2xl overflow-hidden border border-[#263449] bg-[#070B14]/80"
+    />
   );
 }
