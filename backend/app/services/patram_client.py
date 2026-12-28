@@ -15,6 +15,8 @@ from __future__ import annotations
 import base64
 import json
 import logging
+import mimetypes
+import re
 import time
 from pathlib import Path
 from typing import Any
@@ -48,9 +50,11 @@ class PatramClient:
         self,
         settings: Settings,
         http_transport: httpx.BaseTransport | None = None,
+        retry_backoff_seconds: float = 0.5,
     ) -> None:
         self.settings = settings
         self._http_transport = http_transport
+        self._retry_backoff_seconds = retry_backoff_seconds
         self._hf_model: Any = None
         self._hf_processor: Any = None
 
@@ -82,13 +86,25 @@ class PatramClient:
                     resp = client.get(url, headers=headers)
                     resp.raise_for_status()
                     payload = resp.json()
+                available_models = [
+                    m.get("id") for m in payload.get("data", []) if isinstance(m, dict)
+                ]
+                model_present = model_id in available_models
                 return PatramConnectivityStatus(
                     provider_mode="vllm_openai",
                     model_id=model_id,
-                    ready=True,
-                    is_live_patram=True,
-                    message="Connected to live Patram 1.5 vLLM OpenAI-compatible endpoint.",
-                    details={"endpoint": url, "models_count": len(payload.get("data", []))},
+                    ready=model_present,
+                    is_live_patram=model_present,
+                    message=(
+                        "Connected to live Patram 1.5 vLLM OpenAI-compatible endpoint."
+                        if model_present
+                        else f"Endpoint reachable, but model '{model_id}' not found in /models."
+                    ),
+                    details={
+                        "endpoint": url,
+                        "models_count": len(available_models),
+                        "model_present": model_present,
+                    },
                 )
             except Exception as exc:
                 return PatramConnectivityStatus(
@@ -179,6 +195,9 @@ class PatramClient:
         prompt: str,
     ) -> PatramPageExtraction:
         image_b64 = base64.b64encode(image_path.read_bytes()).decode("ascii")
+        mime_type, _ = mimetypes.guess_type(str(image_path))
+        if not mime_type or not mime_type.startswith("image/"):
+            mime_type = "image/png"
         url = f"{self.settings.patram_api_base_url.rstrip('/')}/chat/completions"
         payload = {
             "model": self.settings.patram_model_id,
@@ -189,7 +208,7 @@ class PatramClient:
                         {"type": "text", "text": prompt},
                         {
                             "type": "image_url",
-                            "image_url": {"url": f"data:image/png;base64,{image_b64}"},
+                            "image_url": {"url": f"data:{mime_type};base64,{image_b64}"},
                         },
                     ],
                 }
@@ -222,7 +241,20 @@ class PatramClient:
                     is_simulated=False,
                     latency_ms=latency_ms,
                 )
-            except Exception as exc:
+            except httpx.HTTPStatusError as exc:
+                last_error = exc
+                status_code = exc.response.status_code
+                logger.warning(
+                    "Patram vLLM HTTP %s on attempt %s/%s for doc=%s page=%s",
+                    status_code,
+                    attempt,
+                    attempts,
+                    document_id,
+                    page_number,
+                )
+                if status_code < 500 and status_code != 429:
+                    break
+            except (httpx.TimeoutException, httpx.TransportError, KeyError, ValueError) as exc:
                 last_error = exc
                 logger.warning(
                     "Patram vLLM attempt %s/%s failed for doc=%s page=%s: %s",
@@ -232,6 +264,8 @@ class PatramClient:
                     page_number,
                     exc,
                 )
+            if attempt < attempts and self._retry_backoff_seconds > 0:
+                time.sleep(self._retry_backoff_seconds * (2 ** (attempt - 1)))
         raise PatramInferenceError(
             f"Patram vLLM inference failed after {attempts} attempts: {last_error}"
         )
@@ -357,16 +391,17 @@ class PatramClient:
         is_simulated: bool,
         latency_ms: float,
     ) -> PatramPageExtraction:
-        """Parse JSON or fallback plain-text output from Patram 1.5."""
+        """Parse JSON (including markdown-fenced JSON) or fallback plain-text output."""
         cleaned = raw_text.strip()
-        if cleaned.startswith("```"):
-            lines = cleaned.splitlines()
-            if len(lines) >= 3:
-                cleaned = "\n".join(lines[1:-1]).strip()
+        fence_match = re.search(r"```(?:json)?\s*([\s\S]*?)\s*```", cleaned)
+        if fence_match:
+            cleaned = fence_match.group(1).strip()
 
         warnings: list[str] = []
         try:
             parsed = json.loads(cleaned)
+            if not isinstance(parsed, dict):
+                raise ValueError("Parsed JSON root is not an object.")
             tables = [
                 PatramTable(**t) if isinstance(t, dict) else PatramTable(markdown=str(t))
                 for t in parsed.get("tables", [])
@@ -385,8 +420,8 @@ class PatramClient:
                 latency_ms=latency_ms,
                 warnings=warnings,
             )
-        except json.JSONDecodeError:
-            warnings.append("Patram output was not valid JSON; stored as raw extracted_text.")
+        except (json.JSONDecodeError, ValueError):
+            warnings.append("Patram output was not a valid JSON object; stored as raw extracted_text.")
             return PatramPageExtraction(
                 document_id=document_id,
                 page_number=page_number,

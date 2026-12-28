@@ -119,7 +119,77 @@ def test_vllm_openai_adapter_raises_after_retries(tmp_path: Path) -> None:
         patram_api_base_url="http://localhost:8000/v1",
         patram_max_retries=1,
     )
-    client = PatramClient(settings, http_transport=httpx.MockTransport(failing_handler))
+    client = PatramClient(
+        settings,
+        http_transport=httpx.MockTransport(failing_handler),
+        retry_backoff_seconds=0.0,
+    )
 
     with pytest.raises(PatramInferenceError):
         client.extract_page(image_path=img, document_id="doc-3", page_number=1)
+
+
+def test_vllm_connectivity_false_when_model_missing(tmp_path: Path) -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(200, json={"data": [{"id": "some-other-model"}]})
+
+    settings = Settings(
+        patram_mode="vllm_openai",
+        patram_api_base_url="http://localhost:8000/v1",
+    )
+    client = PatramClient(settings, http_transport=httpx.MockTransport(handler))
+    status = client.check_connectivity()
+    assert status.ready is False
+    assert status.is_live_patram is False
+    assert "not found" in status.message
+
+
+def test_vllm_does_not_retry_on_400_bad_request(tmp_path: Path) -> None:
+    img = tmp_path / "page_1.jpg"
+    img.write_bytes(b"fake-jpg-bytes")
+    calls = 0
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        nonlocal calls
+        calls += 1
+        return httpx.Response(400, json={"error": "Bad request"})
+
+    settings = Settings(
+        patram_mode="vllm_openai",
+        patram_api_base_url="http://localhost:8000/v1",
+        patram_max_retries=3,
+    )
+    client = PatramClient(
+        settings,
+        http_transport=httpx.MockTransport(handler),
+        retry_backoff_seconds=0.0,
+    )
+    with pytest.raises(PatramInferenceError):
+        client.extract_page(image_path=img, document_id="doc-4", page_number=1)
+    assert calls == 1
+
+
+def test_parse_patram_output_handles_prose_fenced_json_and_non_dict() -> None:
+    client = PatramClient(Settings(patram_mode="fixture"))
+    fenced = 'Here is the extracted result:\n```json\n{"headings": ["H1"], "extracted_text": "Hello"}\n```'
+    parsed = client._parse_patram_output(
+        raw_text=fenced,
+        document_id="d1",
+        page_number=1,
+        provider_mode="vllm_openai",
+        is_simulated=False,
+        latency_ms=10.0,
+    )
+    assert parsed.headings == ["H1"]
+    assert parsed.extracted_text == "Hello"
+
+    non_dict = client._parse_patram_output(
+        raw_text="[1, 2, 3]",
+        document_id="d1",
+        page_number=1,
+        provider_mode="vllm_openai",
+        is_simulated=False,
+        latency_ms=10.0,
+    )
+    assert non_dict.extracted_text == "[1, 2, 3]"
+    assert non_dict.warnings
