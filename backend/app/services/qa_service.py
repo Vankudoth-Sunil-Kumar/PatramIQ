@@ -115,8 +115,8 @@ class QAService:
             response = AskResponse(
                 question=request.question,
                 answer=(
-                    "Not found in the uploaded documents. Insufficient supporting evidence "
-                    "was retrieved to answer this question reliably."
+                    "I could not find sufficient evidence in the uploaded document "
+                    "to answer this question."
                 ),
                 abstained=True,
                 abstention_reason=reason,
