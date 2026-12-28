@@ -1,0 +1,58 @@
+{
+  "dataset_version": "patramiq-dev-v1.0",
+  "description": "Separate 10-question development split (5 answerable, 5 unanswerable domain-adjacent) for unbiased abstention threshold tuning.",
+  "documents": [
+    {
+      "filename": "merit_scholarship_2026.pdf",
+      "collection": "scholarships",
+      "pages": [
+        {
+          "page_number": 1,
+          "pdf_text": "",
+          "fixture_extraction": {
+            "headings": ["Merit Scholarship Notice 2026", "Eligibility Criteria"],
+            "extracted_text": "The National Institute Merit Scholarship 2026 is open to full-time undergraduate students in B.Tech and B.Sc programs. Applicants must maintain a minimum CGPA of 8.0 with zero active backlogs. Annual family income must be below INR 4,50,000. Applications close on October 15, 2026.",
+            "tables": [],
+            "structured_fields": {"min_cgpa": "8.0"}
+          }
+        }
+      ]
+    },
+    {
+      "filename": "hostel_allotment_circular_2026.pdf",
+      "collection": "hostel",
+      "pages": [
+        {
+          "page_number": 1,
+          "pdf_text": "",
+          "fixture_extraction": {
+            "headings": ["Hostel Allotment Circular 2026", "Fee Schedule"],
+            "extracted_text": "Hostel room allotment for the 2026-27 academic session will be conducted online. Hostel main gates close at 11:00 PM on weekdays and 11:30 PM on weekends.",
+            "tables": [
+              {
+                "title": "Hostel & Mess Fee Schedule 2026-27",
+                "headers": ["Room Category", "Annual Room Rent", "Semester Mess Advance"],
+                "rows": [["Single Occupancy", "INR 48,000", "INR 18,000"]],
+                "markdown": ""
+              }
+            ],
+            "structured_fields": {"weekday_curfew": "11:00 PM"}
+          }
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {"id": "dev01", "category": "dev_answerable", "question": "Which undergraduate programs qualify for the Merit Scholarship?", "answerable": true, "expected_answer": "B.Tech and B.Sc", "expected_keywords": ["b.tech", "b.sc"], "source_document": "merit_scholarship_2026.pdf", "source_page": 1},
+    {"id": "dev02", "category": "dev_answerable", "question": "When do Merit Scholarship 2026 applications close?", "answerable": true, "expected_answer": "October 15, 2026", "expected_keywords": ["october 15"], "source_document": "merit_scholarship_2026.pdf", "source_page": 1},
+    {"id": "dev03", "category": "dev_answerable", "question": "How is hostel room allotment conducted for 2026-27?", "answerable": true, "expected_answer": "Online", "expected_keywords": ["online"], "source_document": "hostel_allotment_circular_2026.pdf", "source_page": 1},
+    {"id": "dev04", "category": "dev_answerable", "question": "What is the semester mess advance for Single Occupancy?", "answerable": true, "expected_answer": "INR 18,000", "expected_keywords": ["18,000"], "source_document": "hostel_allotment_circular_2026.pdf", "source_page": 1},
+    {"id": "dev05", "category": "dev_answerable", "question": "What is the hostel gate closing time on weekdays?", "answerable": true, "expected_answer": "11:00 PM", "expected_keywords": ["11:00"], "source_document": "hostel_allotment_circular_2026.pdf", "source_page": 1},
+
+    {"id": "dev06", "category": "dev_unanswerable", "question": "What is the hostel laundry fee per semester?", "answerable": false, "expected_answer": "Not found", "expected_keywords": [], "source_document": null, "source_page": null},
+    {"id": "dev07", "category": "dev_unanswerable", "question": "What is the scholarship stipend for M.Tech students?", "answerable": false, "expected_answer": "Not found", "expected_keywords": [], "source_document": null, "source_page": null},
+    {"id": "dev08", "category": "dev_unanswerable", "question": "What is the gymnasium membership fee for hostel residents?", "answerable": false, "expected_answer": "Not found", "expected_keywords": [], "source_document": null, "source_page": null},
+    {"id": "dev09", "category": "dev_unanswerable", "question": "Who is the Dean of Student Affairs?", "answerable": false, "expected_answer": "Not found", "expected_keywords": [], "source_document": null, "source_page": null},
+    {"id": "dev10", "category": "dev_unanswerable", "question": "What is the bus pass fee for day scholars?", "answerable": false, "expected_answer": "Not found", "expected_keywords": [], "source_document": null, "source_page": null}
+  ]
+}
