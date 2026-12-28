@@ -13,6 +13,8 @@ from sqlalchemy.orm import Session
 
 from app.core.config import Settings
 from app.models.document import Document, DocumentPage, ExtractionLog
+from app.models.retrieval import DocumentChunk
+from app.retrieval.chunker import chunk_extracted_page
 from app.services.patram_client import PatramClient
 from app.services.pdf_service import (
     PDFValidationError,
@@ -84,6 +86,7 @@ class IngestionService:
         fixture_hints: dict[int, dict[str, Any]] | None = None,
     ) -> Document:
         """Re-render and re-run Patram extraction for an existing document."""
+        db.query(DocumentChunk).filter(DocumentChunk.document_id == document.id).delete()
         db.query(DocumentPage).filter(DocumentPage.document_id == document.id).delete()
         document.status = "processing"
         document.error_message = None
@@ -179,6 +182,35 @@ class IngestionService:
                     latency_ms=extraction.latency_ms,
                 )
                 db.add(page_row)
+                page_chunks = chunk_extracted_page(
+                    document_id=doc.id,
+                    document_name=doc.original_filename,
+                    collection=doc.collection,
+                    page_number=rendered.page_number,
+                    headings=extraction.headings,
+                    extracted_text=extraction.extracted_text,
+                    tables=[t.model_dump() for t in extraction.tables],
+                    structured_fields=extraction.structured_fields,
+                    is_simulated=extraction.is_simulated,
+                    max_chars=self.settings.chunk_max_chars,
+                    overlap_chars=self.settings.chunk_overlap_chars,
+                )
+                for c in page_chunks:
+                    db.add(
+                        DocumentChunk(
+                            id=c.chunk_id,
+                            document_id=c.document_id,
+                            document_name=c.document_name,
+                            collection=c.collection,
+                            page_number=c.page_number,
+                            chunk_index=c.chunk_index,
+                            chunk_type=c.chunk_type,
+                            section_heading=c.section_heading,
+                            content=c.content,
+                            metadata_json=json.dumps(c.metadata, ensure_ascii=False),
+                            is_simulated=c.is_simulated,
+                        )
+                    )
                 for warning in extraction.warnings:
                     db.add(
                         ExtractionLog(
