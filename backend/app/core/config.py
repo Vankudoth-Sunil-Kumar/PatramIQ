@@ -21,9 +21,10 @@ class Settings(BaseSettings):
     )
 
     app_name: str = "PatramIQ"
-    app_subtitle: str = "Intelligent Document Knowledge Engine"
+    app_subtitle: str = "The Visual Intelligence Layer for Documents"
     app_env: Literal["development", "production", "test"] = "development"
     log_level: str = "INFO"
+    allowed_origins: str = "http://localhost:3000,http://127.0.0.1:3000"
 
     # Database
     database_url: str = "sqlite:///./data/patramiq.db"

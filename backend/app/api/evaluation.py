@@ -19,6 +19,26 @@ DEFAULT_BENCHMARK_PATH = (
     / "evaluation"
     / "patramiq_benchmark_v1.json"
 )
+EXPERIMENTS_DIR = Path(__file__).resolve().parents[3] / "experiments"
+
+
+@router.get("/reports")
+def get_saved_reports() -> dict:
+    """Return saved fixture and live evaluation reports without mixing them."""
+    fixture_file = EXPERIMENTS_DIR / "fixture_eval_report.json"
+    live_file = EXPERIMENTS_DIR / "live_eval_report.json"
+    return {
+        "fixture_report": (
+            json.loads(fixture_file.read_text(encoding="utf-8"))
+            if fixture_file.exists()
+            else None
+        ),
+        "live_report": (
+            json.loads(live_file.read_text(encoding="utf-8"))
+            if live_file.exists()
+            else None
+        ),
+    }
 
 
 @router.post("/run")

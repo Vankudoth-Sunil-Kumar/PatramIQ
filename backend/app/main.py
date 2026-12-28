@@ -3,6 +3,7 @@
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.dashboard import router as dashboard_router
 from app.api.documents import router as documents_router
@@ -25,9 +26,19 @@ async def lifespan(_app: FastAPI):
 
 app = FastAPI(
     title="PatramIQ API",
-    description="Intelligent Document Knowledge Engine powered by BharatGen Patram 1.5",
-    version="0.1.0",
+    description="The Visual Intelligence Layer for Documents powered by BharatGen Patram 1.5",
+    version="2.0.0",
     lifespan=lifespan,
+)
+
+_settings = get_settings()
+_origins = [o.strip() for o in _settings.allowed_origins.split(",") if o.strip()]
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=_origins or ["http://localhost:3000"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 app.include_router(health_router)
