@@ -53,7 +53,7 @@ class Settings(BaseSettings):
     answer_api_base_url: str = ""
     answer_api_key: str = Field(default="", repr=False)
     answer_model_name: str = ""
-    abstention_min_score: float = 0.18
+    abstention_min_score: float = 0.28
 
     # Storage & PDF Processing paths
     upload_dir: Path = Path("./data/uploads")

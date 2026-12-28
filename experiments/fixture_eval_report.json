@@ -3,7 +3,7 @@
   "config": {
     "patram_mode": "fixture",
     "top_k_final": 5,
-    "abstention_min_score": 0.18,
+    "abstention_min_score": 0.28,
     "chunk_max_chars": 1200
   },
   "hardware_and_provenance": {
@@ -17,7 +17,7 @@
     "quantization": "n/a (fixture)",
     "dataset_sha256": "86c9c586c7d599f0a26381dace85c2f4b9ac960fb0adf3ebafdd64707fcfc5b6",
     "num_questions": 32,
-    "timestamp_utc": "2026-12-28T08:36:21.213240+00:00",
+    "timestamp_utc": "2026-12-28T08:37:46.385078+00:00",
     "failed_pages": []
   },
   "is_simulated_patram": true,
@@ -33,18 +33,18 @@
       "ndcg_at_k": 0.8986,
       "answer_accuracy": 0.5185,
       "exact_match": 0.3704,
-      "token_f1": 0.078,
-      "citation_precision": 0.3333,
-      "citation_recall": 1.0,
-      "citation_correctness": 1.0,
-      "abstention_accuracy": 0.9062,
-      "unanswerable_abstention_accuracy": 0.4,
-      "false_abstention_rate": 0.0,
-      "unsupported_answer_rate": 0.6,
-      "coverage": 0.9375,
-      "selective_risk": 0.5333,
-      "avg_retrieval_latency_ms": 0.144,
-      "avg_e2e_latency_ms": 0.147
+      "token_f1": 0.0753,
+      "citation_precision": 0.284,
+      "citation_recall": 0.8519,
+      "citation_correctness": 0.8519,
+      "abstention_accuracy": 0.875,
+      "unanswerable_abstention_accuracy": 1.0,
+      "false_abstention_rate": 0.1481,
+      "unsupported_answer_rate": 0.0,
+      "coverage": 0.7188,
+      "selective_risk": 0.3913,
+      "avg_retrieval_latency_ms": 0.185,
+      "avg_e2e_latency_ms": 0.189
     },
     "per_question": [
       {
@@ -90,7 +90,7 @@
         "top_score": 0.5092,
         "answer_correct": true,
         "citation_correct": true,
-        "latency_ms": 0.334,
+        "latency_ms": 0.324,
         "error": null
       },
       {
@@ -136,7 +136,7 @@
         "top_score": 0.5834,
         "answer_correct": false,
         "citation_correct": true,
-        "latency_ms": 0.226,
+        "latency_ms": 0.198,
         "error": null
       },
       {
@@ -182,7 +182,7 @@
         "top_score": 0.4884,
         "answer_correct": false,
         "citation_correct": true,
-        "latency_ms": 0.174,
+        "latency_ms": 0.156,
         "error": null
       },
       {
@@ -228,7 +228,7 @@
         "top_score": 0.5215,
         "answer_correct": false,
         "citation_correct": true,
-        "latency_ms": 0.159,
+        "latency_ms": 0.138,
         "error": null
       },
       {
@@ -274,7 +274,7 @@
         "top_score": 0.285,
         "answer_correct": false,
         "citation_correct": true,
-        "latency_ms": 0.165,
+        "latency_ms": 0.188,
         "error": null
       },
       {
@@ -283,7 +283,7 @@
         "question": "What is the hostel curfew time on weekdays?",
         "answerable": true,
         "reference_answer": "11:00 PM on weekdays",
-        "predicted_answer": "Hostel Refund & Cancellation Policy\nStudents cancelling hostel allotment before commencement of classes receive a 90% refund of room rent. Withdrawals with Merit Scholarship Notice 2026 | Eligibility Criteria\nThe National Institute Merit Scholarship 2026 is open to full-time undergraduate students in B.Tech and B.Sc programs. App",
+        "predicted_answer": "I could not find sufficient evidence in the uploaded document to answer this question.",
         "retrieved_evidence": [
           "Hostel Refund & Cancellation Policy\nStudents cancelling hostel allotment before commencement of classes receive a 90% refund of room rent. Withdrawals with",
           "Merit Scholarship Notice 2026 | Eligibility Criteria\nThe National Institute Merit Scholarship 2026 is open to full-time undergraduate students in B.Tech and B.Sc programs. App",
@@ -316,11 +316,11 @@
             "score": 0.0
           }
         ],
-        "abstained": false,
+        "abstained": true,
         "top_score": 0.2622,
         "answer_correct": false,
-        "citation_correct": true,
-        "latency_ms": 0.114,
+        "citation_correct": false,
+        "latency_ms": 0.116,
         "error": null
       },
       {
@@ -329,7 +329,7 @@
         "question": "What is the hostel curfew time on weekends?",
         "answerable": true,
         "reference_answer": "11:30 PM on weekends",
-        "predicted_answer": "Hostel Refund & Cancellation Policy\nStudents cancelling hostel allotment before commencement of classes receive a 90% refund of room rent. Withdrawals with Merit Scholarship Notice 2026 | Eligibility Criteria\nThe National Institute Merit Scholarship 2026 is open to full-time undergraduate students in B.Tech and B.Sc programs. App",
+        "predicted_answer": "I could not find sufficient evidence in the uploaded document to answer this question.",
         "retrieved_evidence": [
           "Hostel Refund & Cancellation Policy\nStudents cancelling hostel allotment before commencement of classes receive a 90% refund of room rent. Withdrawals with",
           "Merit Scholarship Notice 2026 | Eligibility Criteria\nThe National Institute Merit Scholarship 2026 is open to full-time undergraduate students in B.Tech and B.Sc programs. App",
@@ -362,11 +362,11 @@
             "score": 0.0
           }
         ],
-        "abstained": false,
+        "abstained": true,
         "top_score": 0.2622,
         "answer_correct": false,
-        "citation_correct": true,
-        "latency_ms": 0.105,
+        "citation_correct": false,
+        "latency_ms": 0.104,
         "error": null
       },
       {
@@ -412,7 +412,7 @@
         "top_score": 0.6378,
         "answer_correct": true,
         "citation_correct": true,
-        "latency_ms": 0.141,
+        "latency_ms": 0.144,
         "error": null
       },
       {
@@ -458,7 +458,7 @@
         "top_score": 0.6249,
         "answer_correct": true,
         "citation_correct": true,
-        "latency_ms": 0.158,
+        "latency_ms": 0.155,
         "error": null
       },
       {
@@ -504,7 +504,7 @@
         "top_score": 0.6687,
         "answer_correct": true,
         "citation_correct": true,
-        "latency_ms": 0.143,
+        "latency_ms": 0.139,
         "error": null
       },
       {
@@ -550,7 +550,7 @@
         "top_score": 0.4373,
         "answer_correct": true,
         "citation_correct": true,
-        "latency_ms": 0.107,
+        "latency_ms": 0.103,
         "error": null
       },
       {
@@ -596,7 +596,7 @@
         "top_score": 0.5498,
         "answer_correct": true,
         "citation_correct": true,
-        "latency_ms": 0.129,
+        "latency_ms": 0.127,
         "error": null
       },
       {
@@ -642,7 +642,7 @@
         "top_score": 0.5308,
         "answer_correct": true,
         "citation_correct": true,
-        "latency_ms": 0.144,
+        "latency_ms": 0.137,
         "error": null
       },
       {
@@ -688,7 +688,7 @@
         "top_score": 0.5373,
         "answer_correct": true,
         "citation_correct": true,
-        "latency_ms": 0.162,
+        "latency_ms": 0.15,
         "error": null
       },
       {
@@ -734,7 +734,7 @@
         "top_score": 0.4945,
         "answer_correct": true,
         "citation_correct": true,
-        "latency_ms": 0.144,
+        "latency_ms": 0.143,
         "error": null
       },
       {
@@ -780,7 +780,7 @@
         "top_score": 0.6031,
         "answer_correct": true,
         "citation_correct": true,
-        "latency_ms": 0.129,
+        "latency_ms": 0.128,
         "error": null
       },
       {
@@ -826,7 +826,7 @@
         "top_score": 0.5128,
         "answer_correct": true,
         "citation_correct": true,
-        "latency_ms": 0.16,
+        "latency_ms": 0.166,
         "error": null
       },
       {
@@ -872,7 +872,7 @@
         "top_score": 0.4231,
         "answer_correct": false,
         "citation_correct": true,
-        "latency_ms": 0.18,
+        "latency_ms": 0.239,
         "error": null
       },
       {
@@ -918,7 +918,7 @@
         "top_score": 0.3506,
         "answer_correct": false,
         "citation_correct": true,
-        "latency_ms": 0.136,
+        "latency_ms": 0.147,
         "error": null
       },
       {
@@ -964,7 +964,7 @@
         "top_score": 0.4521,
         "answer_correct": true,
         "citation_correct": true,
-        "latency_ms": 0.123,
+        "latency_ms": 0.13,
         "error": null
       },
       {
@@ -1010,7 +1010,7 @@
         "top_score": 0.61,
         "answer_correct": true,
         "citation_correct": true,
-        "latency_ms": 0.127,
+        "latency_ms": 0.213,
         "error": null
       },
       {
@@ -1019,7 +1019,7 @@
         "question": "During what hours are visitors permitted in the hostel reception lounge?",
         "answerable": true,
         "reference_answer": "9:00 AM to 7:00 PM",
-        "predicted_answer": "Hostel Refund & Cancellation Policy\nStudents cancelling hostel allotment before commencement of classes receive a 90% refund of room rent. Withdrawals with Hostel Allotment Circular 2026 | Fee Schedule\nHostel room allotment for the 2026-27 academic session will be conducted online. Hostel main gates close at 11:00 PM on w\nTABLE: Hostel & Mess Fee Schedule 2026-27\nRoom Category | Annual Room Rent | Semester Mess Advance\nSingle Occupancy | INR 48,000 | INR 18,000\nDouble Sharing | INR 32,000 | INR ",
+        "predicted_answer": "I could not find sufficient evidence in the uploaded document to answer this question.",
         "retrieved_evidence": [
           "Hostel Refund & Cancellation Policy\nStudents cancelling hostel allotment before commencement of classes receive a 90% refund of room rent. Withdrawals with",
           "Hostel Allotment Circular 2026 | Fee Schedule\nHostel room allotment for the 2026-27 academic session will be conducted online. Hostel main gates close at 11:00 PM on w\nTABLE: Hostel & Mess Fee Schedule 2026-27\nRoom Category | Annual Room Rent | Semester Mess Advance\nSingle Occupancy | INR 48,000 | I",
@@ -1052,11 +1052,11 @@
             "score": 0.0
           }
         ],
-        "abstained": false,
+        "abstained": true,
         "top_score": 0.2249,
         "answer_correct": false,
-        "citation_correct": true,
-        "latency_ms": 0.135,
+        "citation_correct": false,
+        "latency_ms": 0.228,
         "error": null
       },
       {
@@ -1102,7 +1102,7 @@
         "top_score": 0.5193,
         "answer_correct": true,
         "citation_correct": true,
-        "latency_ms": 0.125,
+        "latency_ms": 0.138,
         "error": null
       },
       {
@@ -1111,7 +1111,7 @@
         "question": "Within how many days of recovery must hospital records be submitted for attendance condonation?",
         "answerable": true,
         "reference_answer": "Within 7 days of recovery",
-        "predicted_answer": "Academic Calendar 2026-27 | Key Dates\nMinimum 75% classroom attendance is mandatory to appear in End-Semester examinations. Medical condonation of up to \nTABLE: Autumn Semester 2026 Schedule\nMilestone | Dates\nStudent Orientation | July 27, 2026\nClasses Begin | August 3, 2026\nMid-Semester Exams | September 21 - 26, 2026\nEnd-Semester Exams | November 23 - December 4, 2026 Merit Scholarship Notice 2026 | Eligibility Criteria\nThe National Institute Merit Scholarship 2026 is open to full-time undergr",
+        "predicted_answer": "I could not find sufficient evidence in the uploaded document to answer this question.",
         "retrieved_evidence": [
           "Academic Calendar 2026-27 | Key Dates\nMinimum 75% classroom attendance is mandatory to appear in End-Semester examinations. Medical condonation of up to \nTABLE: Autumn Semester 2026 Schedule\nMilestone | Dates\nStudent Orientation | July 27, 2026\nClasses Begin | August 3, 2026\nMid-Semester Exams | Sep",
           "Merit Scholarship Notice 2026 | Eligibility Criteria\nThe National Institute Merit Scholarship 2026 is open to full-time undergraduate students in B.Tech and B.Sc programs. App",
@@ -1144,11 +1144,11 @@
             "score": 0.0
           }
         ],
-        "abstained": false,
+        "abstained": true,
         "top_score": 0.2708,
         "answer_correct": false,
-        "citation_correct": true,
-        "latency_ms": 0.166,
+        "citation_correct": false,
+        "latency_ms": 0.428,
         "error": null
       },
       {
@@ -1194,7 +1194,7 @@
         "top_score": 0.7999,
         "answer_correct": false,
         "citation_correct": true,
-        "latency_ms": 0.162,
+        "latency_ms": 0.32,
         "error": null
       },
       {
@@ -1240,7 +1240,7 @@
         "top_score": 0.5186,
         "answer_correct": false,
         "citation_correct": true,
-        "latency_ms": 0.14,
+        "latency_ms": 0.293,
         "error": null
       },
       {
@@ -1286,7 +1286,7 @@
         "top_score": 0.4238,
         "answer_correct": false,
         "citation_correct": true,
-        "latency_ms": 0.135,
+        "latency_ms": 0.256,
         "error": null
       },
       {
@@ -1295,7 +1295,7 @@
         "question": "What is the parking fee for electric scooters on campus?",
         "answerable": false,
         "reference_answer": "Not found",
-        "predicted_answer": "Hostel Allotment Circular 2026 | Fee Schedule\nHostel room allotment for the 2026-27 academic session will be conducted online. Hostel main gates close at 11:00 PM on w\nTABLE: Hostel & Mess Fee Schedule 2026-27\nRoom Category | Annual Room Rent | Semester Mess Advance\nSingle Occupancy | INR 48,000 | INR 18,000\nDouble Sharing | INR 32,000 | INR 18,000\nTriple Sharing | INR 24,000 | INR 18,000 Hostel Refund & Cancellation Policy\nStudents cancelling hostel allotment before commencement of classes rece",
+        "predicted_answer": "I could not find sufficient evidence in the uploaded document to answer this question.",
         "retrieved_evidence": [
           "Hostel Allotment Circular 2026 | Fee Schedule\nHostel room allotment for the 2026-27 academic session will be conducted online. Hostel main gates close at 11:00 PM on w\nTABLE: Hostel & Mess Fee Schedule 2026-27\nRoom Category | Annual Room Rent | Semester Mess Advance\nSingle Occupancy | INR 48,000 | I",
           "Hostel Refund & Cancellation Policy\nStudents cancelling hostel allotment before commencement of classes receive a 90% refund of room rent. Withdrawals with",
@@ -1328,11 +1328,11 @@
             "score": 0.0
           }
         ],
-        "abstained": false,
+        "abstained": true,
         "top_score": 0.2376,
-        "answer_correct": false,
-        "citation_correct": false,
-        "latency_ms": 0.111,
+        "answer_correct": true,
+        "citation_correct": true,
+        "latency_ms": 0.232,
         "error": null
       },
       {
@@ -1378,7 +1378,7 @@
         "top_score": 0.121,
         "answer_correct": true,
         "citation_correct": true,
-        "latency_ms": 0.098,
+        "latency_ms": 0.161,
         "error": null
       },
       {
@@ -1387,7 +1387,7 @@
         "question": "What is the Wi-Fi bandwidth limit per student in the library?",
         "answerable": false,
         "reference_answer": "Not found",
-        "predicted_answer": "Academic Calendar 2026-27 | Key Dates\nMinimum 75% classroom attendance is mandatory to appear in End-Semester examinations. Medical condonation of up to \nTABLE: Autumn Semester 2026 Schedule\nMilestone | Dates\nStudent Orientation | July 27, 2026\nClasses Begin | August 3, 2026\nMid-Semester Exams | September 21 - 26, 2026\nEnd-Semester Exams | November 23 - December 4, 2026 Merit Scholarship Notice 2026 | Eligibility Criteria\nThe National Institute Merit Scholarship 2026 is open to full-time undergr",
+        "predicted_answer": "I could not find sufficient evidence in the uploaded document to answer this question.",
         "retrieved_evidence": [
           "Academic Calendar 2026-27 | Key Dates\nMinimum 75% classroom attendance is mandatory to appear in End-Semester examinations. Medical condonation of up to \nTABLE: Autumn Semester 2026 Schedule\nMilestone | Dates\nStudent Orientation | July 27, 2026\nClasses Begin | August 3, 2026\nMid-Semester Exams | Sep",
           "Merit Scholarship Notice 2026 | Eligibility Criteria\nThe National Institute Merit Scholarship 2026 is open to full-time undergraduate students in B.Tech and B.Sc programs. App",
@@ -1420,11 +1420,11 @@
             "score": 0.0
           }
         ],
-        "abstained": false,
+        "abstained": true,
         "top_score": 0.1924,
-        "answer_correct": false,
-        "citation_correct": false,
-        "latency_ms": 0.133,
+        "answer_correct": true,
+        "citation_correct": true,
+        "latency_ms": 0.171,
         "error": null
       },
       {
@@ -1433,7 +1433,7 @@
         "question": "What is the PhD stipend for Visiting Research Fellows in Chemistry?",
         "answerable": false,
         "reference_answer": "Not found",
-        "predicted_answer": "Scholarship Grant Tiers | Required Documents\nSelected scholars receive tuition waivers and an annual book stipend. Required documents include a Bonafide Certificate, T\nTABLE: Merit Scholarship Tiers 2026\nCGPA Band | Tuition Waiver | Annual Book Stipend\n9.00 and above | 100% | INR 50,000\n8.50 to 8.99 | 75% | INR 35,000\n8.00 to 8.49 | 50% | INR 20,000 Hostel Allotment Circular 2026 | Fee Schedule\nHostel room allotment for the 2026-27 academic session will be conducted online. Hostel main gates clo",
+        "predicted_answer": "I could not find sufficient evidence in the uploaded document to answer this question.",
         "retrieved_evidence": [
           "Scholarship Grant Tiers | Required Documents\nSelected scholars receive tuition waivers and an annual book stipend. Required documents include a Bonafide Certificate, T\nTABLE: Merit Scholarship Tiers 2026\nCGPA Band | Tuition Waiver | Annual Book Stipend\n9.00 and above | 100% | INR 50,000\n8.50 to 8.99",
           "Hostel Allotment Circular 2026 | Fee Schedule\nHostel room allotment for the 2026-27 academic session will be conducted online. Hostel main gates close at 11:00 PM on w\nTABLE: Hostel & Mess Fee Schedule 2026-27\nRoom Category | Annual Room Rent | Semester Mess Advance\nSingle Occupancy | INR 48,000 | I",
@@ -1466,11 +1466,11 @@
             "score": 0.0
           }
         ],
-        "abstained": false,
+        "abstained": true,
         "top_score": 0.2527,
-        "answer_correct": false,
-        "citation_correct": false,
-        "latency_ms": 0.124,
+        "answer_correct": true,
+        "citation_correct": true,
+        "latency_ms": 0.172,
         "error": null
       },
       {
@@ -1516,7 +1516,7 @@
         "top_score": 0.1254,
         "answer_correct": true,
         "citation_correct": true,
-        "latency_ms": 0.099,
+        "latency_ms": 0.305,
         "error": null
       }
     ]
@@ -1537,14 +1537,14 @@
       "citation_precision": 0.5802,
       "citation_recall": 1.0,
       "citation_correctness": 1.0,
-      "abstention_accuracy": 0.9062,
-      "unanswerable_abstention_accuracy": 0.4,
+      "abstention_accuracy": 0.9688,
+      "unanswerable_abstention_accuracy": 0.8,
       "false_abstention_rate": 0.0,
-      "unsupported_answer_rate": 0.6,
-      "coverage": 0.9375,
-      "selective_risk": 0.1,
-      "avg_retrieval_latency_ms": 0.221,
-      "avg_e2e_latency_ms": 0.225
+      "unsupported_answer_rate": 0.2,
+      "coverage": 0.875,
+      "selective_risk": 0.0357,
+      "avg_retrieval_latency_ms": 0.167,
+      "avg_e2e_latency_ms": 0.17
     },
     "per_question": [
       {
@@ -1590,7 +1590,7 @@
         "top_score": 0.6161,
         "answer_correct": true,
         "citation_correct": true,
-        "latency_ms": 0.198,
+        "latency_ms": 0.219,
         "error": null
       },
       {
@@ -1636,7 +1636,7 @@
         "top_score": 0.654,
         "answer_correct": true,
         "citation_correct": true,
-        "latency_ms": 0.205,
+        "latency_ms": 0.22,
         "error": null
       },
       {
@@ -1682,7 +1682,7 @@
         "top_score": 0.6438,
         "answer_correct": true,
         "citation_correct": true,
-        "latency_ms": 0.172,
+        "latency_ms": 0.192,
         "error": null
       },
       {
@@ -1728,7 +1728,7 @@
         "top_score": 0.5656,
         "answer_correct": true,
         "citation_correct": true,
-        "latency_ms": 0.163,
+        "latency_ms": 0.167,
         "error": null
       },
       {
@@ -1774,7 +1774,7 @@
         "top_score": 0.4946,
         "answer_correct": true,
         "citation_correct": true,
-        "latency_ms": 0.184,
+        "latency_ms": 0.198,
         "error": null
       },
       {
@@ -1820,7 +1820,7 @@
         "top_score": 0.3749,
         "answer_correct": true,
         "citation_correct": true,
-        "latency_ms": 0.132,
+        "latency_ms": 0.137,
         "error": null
       },
       {
@@ -1866,7 +1866,7 @@
         "top_score": 0.3749,
         "answer_correct": true,
         "citation_correct": true,
-        "latency_ms": 0.126,
+        "latency_ms": 0.128,
         "error": null
       },
       {
@@ -1912,7 +1912,7 @@
         "top_score": 0.5981,
         "answer_correct": true,
         "citation_correct": true,
-        "latency_ms": 0.179,
+        "latency_ms": 0.167,
         "error": null
       },
       {
@@ -1958,7 +1958,7 @@
         "top_score": 0.5705,
         "answer_correct": true,
         "citation_correct": true,
-        "latency_ms": 0.182,
+        "latency_ms": 0.179,
         "error": null
       },
       {
@@ -2004,7 +2004,7 @@
         "top_score": 0.6662,
         "answer_correct": true,
         "citation_correct": true,
-        "latency_ms": 0.161,
+        "latency_ms": 0.162,
         "error": null
       },
       {
@@ -2050,7 +2050,7 @@
         "top_score": 0.4426,
         "answer_correct": true,
         "citation_correct": true,
-        "latency_ms": 0.128,
+        "latency_ms": 0.126,
         "error": null
       },
       {
@@ -2096,7 +2096,7 @@
         "top_score": 0.5982,
         "answer_correct": true,
         "citation_correct": true,
-        "latency_ms": 0.176,
+        "latency_ms": 0.148,
         "error": null
       },
       {
@@ -2142,7 +2142,7 @@
         "top_score": 0.5803,
         "answer_correct": true,
         "citation_correct": true,
-        "latency_ms": 0.455,
+        "latency_ms": 0.159,
         "error": null
       },
       {
@@ -2188,7 +2188,7 @@
         "top_score": 0.5689,
         "answer_correct": true,
         "citation_correct": true,
-        "latency_ms": 0.341,
+        "latency_ms": 0.173,
         "error": null
       },
       {
@@ -2234,7 +2234,7 @@
         "top_score": 0.5079,
         "answer_correct": true,
         "citation_correct": true,
-        "latency_ms": 0.328,
+        "latency_ms": 0.167,
         "error": null
       },
       {
@@ -2280,7 +2280,7 @@
         "top_score": 0.6724,
         "answer_correct": true,
         "citation_correct": true,
-        "latency_ms": 0.304,
+        "latency_ms": 0.158,
         "error": null
       },
       {
@@ -2326,7 +2326,7 @@
         "top_score": 0.5494,
         "answer_correct": true,
         "citation_correct": true,
-        "latency_ms": 0.398,
+        "latency_ms": 0.259,
         "error": null
       },
       {
@@ -2372,7 +2372,7 @@
         "top_score": 0.5495,
         "answer_correct": true,
         "citation_correct": true,
-        "latency_ms": 0.249,
+        "latency_ms": 0.219,
         "error": null
       },
       {
@@ -2418,7 +2418,7 @@
         "top_score": 0.5495,
         "answer_correct": true,
         "citation_correct": true,
-        "latency_ms": 0.176,
+        "latency_ms": 0.161,
         "error": null
       },
       {
@@ -2464,7 +2464,7 @@
         "top_score": 0.5185,
         "answer_correct": true,
         "citation_correct": true,
-        "latency_ms": 0.232,
+        "latency_ms": 0.151,
         "error": null
       },
       {
@@ -2510,7 +2510,7 @@
         "top_score": 0.6429,
         "answer_correct": true,
         "citation_correct": true,
-        "latency_ms": 0.355,
+        "latency_ms": 0.151,
         "error": null
       },
       {
@@ -2556,7 +2556,7 @@
         "top_score": 0.5453,
         "answer_correct": true,
         "citation_correct": true,
-        "latency_ms": 0.296,
+        "latency_ms": 0.165,
         "error": null
       },
       {
@@ -2602,7 +2602,7 @@
         "top_score": 0.5656,
         "answer_correct": true,
         "citation_correct": true,
-        "latency_ms": 0.275,
+        "latency_ms": 0.176,
         "error": null
       },
       {
@@ -2648,7 +2648,7 @@
         "top_score": 0.5817,
         "answer_correct": true,
         "citation_correct": true,
-        "latency_ms": 0.359,
+        "latency_ms": 0.246,
         "error": null
       },
       {
@@ -2694,7 +2694,7 @@
         "top_score": 0.7524,
         "answer_correct": true,
         "citation_correct": true,
-        "latency_ms": 0.281,
+        "latency_ms": 0.182,
         "error": null
       },
       {
@@ -2740,7 +2740,7 @@
         "top_score": 0.7056,
         "answer_correct": true,
         "citation_correct": true,
-        "latency_ms": 0.201,
+        "latency_ms": 0.165,
         "error": null
       },
       {
@@ -2786,7 +2786,7 @@
         "top_score": 0.5115,
         "answer_correct": true,
         "citation_correct": true,
-        "latency_ms": 0.188,
+        "latency_ms": 0.165,
         "error": null
       },
       {
@@ -2795,7 +2795,7 @@
         "question": "What is the parking fee for electric scooters on campus?",
         "answerable": false,
         "reference_answer": "Not found",
-        "predicted_answer": "Table: Hostel & Mess Fee Schedule 2026-27\n| Room Category | Annual Room Rent | Semester Mess Advance |\n| --- | --- | --- |\n| Single Occupancy | INR 48,000 | INR 18,000 |\n| Double Sharing | INR 32,000 | INR 18,000 |\n| Triple Sharing | INR 24,000 | INR 18,000 | [Hostel Allotment Circular 2026] Hostel room allotment for the 2026-27 academic session will be conducted online. Hostel main gates close at 11:00 PM on weekdays and 11:30 PM on weekends. Visitors are permitted only in the reception lounge ",
+        "predicted_answer": "I could not find sufficient evidence in the uploaded document to answer this question.",
         "retrieved_evidence": [
           "Table: Hostel & Mess Fee Schedule 2026-27\n| Room Category | Annual Room Rent | Semester Mess Advance |\n| --- | --- | --- |\n| Single Occupancy | INR 48,000 | INR 18,000 |\n| Double Sharing | INR 32,000 | INR 18,000 |\n| Triple Sharing | INR 24,000 | INR 18,000 |",
           "[Hostel Allotment Circular 2026] Hostel room allotment for the 2026-27 academic session will be conducted online. Hostel main gates close at 11:00 PM on weekdays and 11:30 PM on weekends. Visitors are permitted only in the reception lounge between 9:00 AM and 7:00 PM.",
@@ -2828,11 +2828,11 @@
             "score": 0.0647
           }
         ],
-        "abstained": false,
+        "abstained": true,
         "top_score": 0.2412,
-        "answer_correct": false,
-        "citation_correct": false,
-        "latency_ms": 0.154,
+        "answer_correct": true,
+        "citation_correct": true,
+        "latency_ms": 0.137,
         "error": null
       },
       {
@@ -2878,7 +2878,7 @@
         "top_score": 0.1305,
         "answer_correct": true,
         "citation_correct": true,
-        "latency_ms": 0.154,
+        "latency_ms": 0.131,
         "error": null
       },
       {
@@ -2924,7 +2924,7 @@
         "top_score": 0.3134,
         "answer_correct": false,
         "citation_correct": false,
-        "latency_ms": 0.176,
+        "latency_ms": 0.166,
         "error": null
       },
       {
@@ -2933,7 +2933,7 @@
         "question": "What is the PhD stipend for Visiting Research Fellows in Chemistry?",
         "answerable": false,
         "reference_answer": "Not found",
-        "predicted_answer": "Table: Merit Scholarship Tiers 2026\n| CGPA Band | Tuition Waiver | Annual Book Stipend |\n| --- | --- | --- |\n| 9.00 and above | 100% | INR 50,000 |\n| 8.50 to 8.99 | 75% | INR 35,000 |\n| 8.00 to 8.49 | 50% | INR 20,000 | [Scholarship Grant Tiers] Selected scholars receive tuition waivers and an annual book stipend. Required documents include a Bonafide Certificate, Tehsildar Income Certificate, and latest semester grade sheet. Students receiving any other central government scholarship are not el",
+        "predicted_answer": "I could not find sufficient evidence in the uploaded document to answer this question.",
         "retrieved_evidence": [
           "Table: Merit Scholarship Tiers 2026\n| CGPA Band | Tuition Waiver | Annual Book Stipend |\n| --- | --- | --- |\n| 9.00 and above | 100% | INR 50,000 |\n| 8.50 to 8.99 | 75% | INR 35,000 |\n| 8.00 to 8.49 | 50% | INR 20,000 |",
           "[Scholarship Grant Tiers] Selected scholars receive tuition waivers and an annual book stipend. Required documents include a Bonafide Certificate, Tehsildar Income Certificate, and latest semester grade sheet. Students receiving any other central government scholarship are not eligible.",
@@ -2966,11 +2966,11 @@
             "score": 0.1064
           }
         ],
-        "abstained": false,
+        "abstained": true,
         "top_score": 0.227,
-        "answer_correct": false,
-        "citation_correct": false,
-        "latency_ms": 0.151,
+        "answer_correct": true,
+        "citation_correct": true,
+        "latency_ms": 0.146,
         "error": null
       },
       {
